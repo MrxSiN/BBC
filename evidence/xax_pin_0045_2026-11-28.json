@@ -1,0 +1,222 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-11-28",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "8a2cf32a4548f4aba86d8476c883232c6196ff37",
+ "xax_note": "XAX main after the release 0045 merge (MrxSiN/XAX#247): the x86-64 arena above 2 GiB with 2^20 values per function, and Android leaf inlining in the driver (ledger 0045); BBC's driver follows both transactions (MrxSiN/XAX#245)",
+ "bbc_exe": {
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0045's chain, rel45b.sh)",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "c6ea725a299ccf9edeeaaa77441ed32e4bf1a55fc0ddd782cfb35fe80c5ba131",
+  "request_sha256": "b376d537269b0dd582098d1225ba29a7336e5cb20b561177aa3155ecedb05b5e",
+  "sha256": "12b9566b0170430f012516b5a367a1283b39817d779d75d502f019cc6a33de92",
+  "bytes": 38410752,
+  "seconds": 396
+ },
+ "xax_check": {
+  "state": "NOT RUN: the native check below replaces it"
+ },
+ "xax_native_check": {
+  "state": "EXECUTED on Windows 11, native; Android programs on a device over wireless adb, once per phone",
+  "tool": "XAX compiler/integration/bfx/transactions/production_driver/native/tools/xax_bbc_check.xax (MrxSiN/XAX#191)",
+  "runs": [
+   {
+    "device": "Pixel 8 Pro (Android 17)",
+    "seconds": 190,
+    "result": {
+     "android_runner": "device",
+     "programs": 93,
+     "compiles": 372,
+     "passed": 372,
+     "executions": 488,
+     "execution_mismatches": 0,
+     "error_paths_passed": 5,
+     "error_paths": 5
+    }
+   },
+   {
+    "device": "Pixel (sailfish)",
+    "state": "NOT RUN: the phone was not connected"
+   }
+  ]
+ },
+ "capacity_fixtures": {
+  "state": "EXECUTED on Windows 11, native; source from each tests/compile/*.request on stdin",
+  "meaning": "exit 2 is compile_bfx status 3 (too big), exit 1 is status 2 (brackets)",
+  "runs": [
+   {
+    "case": "binary",
+    "commands": 3,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0
+   },
+   {
+    "case": "bracket-at-capacity",
+    "commands": 1048576,
+    "check": 1,
+    "emit_bfx_O0": 1,
+    "emit_bfx_O1": 1
+   },
+   {
+    "case": "deep_nesting_512",
+    "commands": 1026,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0,
+    "O1_record_equals_bfx": true
+   },
+   {
+    "case": "deep_nesting_512_active",
+    "commands": 1030,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0,
+    "O1_record_equals_bfx": true
+   },
+   {
+    "case": "empty",
+    "commands": 0,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0
+   },
+   {
+    "case": "overflow-after-close",
+    "commands": 1048577,
+    "check": 2,
+    "emit_bfx_O0": 2,
+    "emit_bfx_O1": 2
+   },
+   {
+    "case": "overflow-before-open",
+    "commands": 1048577,
+    "check": 2,
+    "emit_bfx_O0": 2,
+    "emit_bfx_O1": 2
+   },
+   {
+    "case": "unclosed-at-capacity",
+    "commands": 1048576,
+    "check": 1,
+    "emit_bfx_O0": 1,
+    "emit_bfx_O1": 1
+   }
+  ],
+  "note": "identical to releases 0039 to 0044"
+ },
+ "threadshideads": {
+  "state": "EXECUTED (release 0045's chain, pin run); equal to releases 0039 to 0044",
+  "set": "tests/compile/threadshideads.json (ThreadsHideAds cf28f66, brainfuck/src)",
+  "all_match": true,
+  "runs": [
+   {
+    "name": "core",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "detect",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "nested",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "pando",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "sanitize",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "text",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   }
+  ]
+ },
+ "hanoi": {
+  "state": "EXECUTED on Windows 11, native (source sha256 7547bf47...)",
+  "O0": {
+   "exit": 0,
+   "seconds": 590,
+   "run_exit": 0,
+   "output_bytes": 19090,
+   "note": "first release where -O0 builds (XAX ADR-423 amendment 6); 318 s on an idle machine with the scratch bbc.exe of the same arena change"
+  },
+  "O1": {
+   "exit": 0,
+   "seconds": 33,
+   "run_exit": 0,
+   "output_bytes": 19090,
+   "note": "a first attempt exited 3 (input, output or native XAX driver failure) and left the output file; the rerun exited 0; not explained"
+  }
+ }
+}
