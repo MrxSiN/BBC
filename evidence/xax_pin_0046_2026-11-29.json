@@ -1,0 +1,219 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-11-29",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "299f82f07f06ee12493a6e40e01ff7786bed80f8",
+ "xax_note": "XAX main after the release 0046 merge (MrxSiN/XAX#264): jvm-ldc strings may hold UTF-8 text (ledger 0046-jvm-ldc-utf8, issue #160); BBC's driver follows that transaction (MrxSiN/XAX#262)",
+ "bbc_exe": {
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0046's chain, rel46b.sh)",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "0bdc77db61b8fa887eb72e9e30cb0363567aeb414763d4973e512a99c6883272",
+  "request_sha256": "18cd6ab811525743d7fcf91a8ccd92aa9601e6771e1960a38630dffab99e42d4",
+  "sha256": "831aa40e2f8093915b8a9d219921344c9495848d7efd5a45e90ccb3dc77c0d60",
+  "bytes": 38411264,
+  "seconds": 248
+ },
+ "xax_check": {
+  "state": "NOT RUN: the native check below replaces it"
+ },
+ "xax_native_check": {
+  "state": "EXECUTED on Windows 11, native; Android programs on a device over wireless adb, once per phone",
+  "tool": "XAX compiler/integration/bfx/transactions/production_driver/native/tools/xax_bbc_check.xax (MrxSiN/XAX#191)",
+  "runs": [
+   {
+    "device": "Pixel 8 Pro (Android 17)",
+    "seconds": 189,
+    "result": {
+     "android_runner": "device",
+     "programs": 93,
+     "compiles": 372,
+     "passed": 372,
+     "executions": 488,
+     "execution_mismatches": 0,
+     "error_paths_passed": 5,
+     "error_paths": 5
+    }
+   },
+   {
+    "device": "Pixel (sailfish)",
+    "state": "NOT RUN: the phone was not connected"
+   }
+  ]
+ },
+ "capacity_fixtures": {
+  "state": "EXECUTED on Windows 11, native; source from each tests/compile/*.request on stdin",
+  "meaning": "exit 2 is compile_bfx status 3 (too big), exit 1 is status 2 (brackets)",
+  "runs": [
+   {
+    "case": "binary",
+    "commands": 3,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0
+   },
+   {
+    "case": "bracket-at-capacity",
+    "commands": 1048576,
+    "check": 1,
+    "emit_bfx_O0": 1,
+    "emit_bfx_O1": 1
+   },
+   {
+    "case": "deep_nesting_512",
+    "commands": 1026,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0,
+    "O1_record_equals_bfx": true
+   },
+   {
+    "case": "deep_nesting_512_active",
+    "commands": 1030,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0,
+    "O1_record_equals_bfx": true
+   },
+   {
+    "case": "empty",
+    "commands": 0,
+    "check": 0,
+    "emit_bfx_O0": 0,
+    "emit_bfx_O1": 0
+   },
+   {
+    "case": "overflow-after-close",
+    "commands": 1048577,
+    "check": 2,
+    "emit_bfx_O0": 2,
+    "emit_bfx_O1": 2
+   },
+   {
+    "case": "overflow-before-open",
+    "commands": 1048577,
+    "check": 2,
+    "emit_bfx_O0": 2,
+    "emit_bfx_O1": 2
+   },
+   {
+    "case": "unclosed-at-capacity",
+    "commands": 1048576,
+    "check": 1,
+    "emit_bfx_O0": 1,
+    "emit_bfx_O1": 1
+   }
+  ],
+  "note": "identical to releases 0039 to 0045"
+ },
+ "threadshideads": {
+  "state": "EXECUTED (release 0046's chain, pin run); equal to releases 0039 to 0045",
+  "set": "tests/compile/threadshideads.json (ThreadsHideAds cf28f66, brainfuck/src)",
+  "all_match": true,
+  "runs": [
+   {
+    "name": "core",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "detect",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "nested",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "pando",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "sanitize",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   },
+   {
+    "name": "text",
+    "source_ok": true,
+    "check": 0,
+    "O0": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    },
+    "O1": {
+     "exit": 0,
+     "info_exit": 0,
+     "matches_set": true
+    }
+   }
+  ]
+ },
+ "hanoi": {
+  "state": "EXECUTED on Windows 11, native, with this bbc.exe (byte-identical to the one built for XAX's 0046 sub-batch check)",
+  "O0": {
+   "compile_exit": 0,
+   "seconds": 551,
+   "run_exit": 0,
+   "matches_expected": true,
+   "expected_bytes": 19090,
+   "note": "stdin redirected"
+  },
+  "O1": {
+   "state": "NOT RUN for this pin"
+  }
+ }
+}
