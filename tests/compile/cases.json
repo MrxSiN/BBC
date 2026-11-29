@@ -21,13 +21,13 @@
       "name": "overflow-after-close",
       "frame_bytes": 1048582,
       "frame_sha256": "5d15012b7dfaad2a420f31ab68d9b7f5ef52932bd56cc797760efef2b9f030f2",
-      "status": 3
+      "status": 2
     },
     {
       "name": "overflow-before-open",
       "frame_bytes": 1048582,
       "frame_sha256": "584bf2fa7d444e00ef6e7022b52abdcf4b0e3c2e51af0d48fffcb26947f38393",
-      "status": 3
+      "status": 2
     },
     {
       "name": "bracket-at-capacity",

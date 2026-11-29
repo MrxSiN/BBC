@@ -1,0 +1,88 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-11-30",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "8b7125d0a4a36100cda974aa5535b31f46d8329f",
+ "xax_note": "XAX main after the release 0047 merge (MrxSiN/XAX#278): JVM exports and the Android shared object (#271, #272), the 268,435,456-command / 256 MiB budget (#274, #275, issue #265) and the callback targets (#276, ADR-438)",
+ "bbc_exe": {
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0047's chain, rel47b.sh)",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "62bad063ce13866390f1de09192206b76b62100102481f390e296cc37c5de834",
+  "request_sha256": "092b389aca9a1025a68cf16b61ae0f1a6d81fa98cda6680c83e3147f258f3740",
+  "sha256": "9620f322d8133dd24ad60339d3340c56283afe6f3fe7e0cb8bfad6407f84c3e1",
+  "bytes": 38774784,
+  "seconds": 311
+ },
+ "xax_check": {
+  "state": "NOT RUN: the native check below replaces it"
+ },
+ "xax_native_check": {
+  "state": "EXECUTED on Windows 11, native; Android programs on a device over wireless adb, once per phone",
+  "tool": "XAX compiler/integration/bfx/transactions/production_driver/native/tools/xax_bbc_check.xax (MrxSiN/XAX#191)",
+  "runs": [
+   {
+    "device": "Pixel 8 Pro (Android 17)",
+    "seconds": 197,
+    "result": {
+     "android_runner": "device",
+     "programs": 93,
+     "compiles": 372,
+     "passed": 372,
+     "executions": 488,
+     "execution_mismatches": 0,
+     "error_paths_passed": 5,
+     "error_paths": 5
+    }
+   },
+   {
+    "device": "Pixel (sailfish)",
+    "seconds": 312,
+    "result": {
+     "android_runner": "device",
+     "programs": 93,
+     "compiles": 372,
+     "passed": 372,
+     "executions": 488,
+     "execution_mismatches": 0,
+     "error_paths_passed": 5,
+     "error_paths": 5
+    }
+   }
+  ]
+ },
+ "capacity_fixtures": {
+  "state": "EXECUTED on Windows 11, native (bbc.exe run from WSL 2 through interop; /root/work/rel0047/pin47.json); source from each tests/compile/*.request on stdin",
+  "meaning": "exit 2 is compile_bfx status 3 (too big), exit 1 is status 2 (brackets)",
+  "runs": [
+   {"case": "binary", "commands": 3, "check": 0, "emit_bfx_O0": 0, "emit_bfx_O1": 0},
+   {"case": "bracket-at-capacity", "commands": 1048576, "check": 1, "emit_bfx_O0": 1, "emit_bfx_O1": 1},
+   {"case": "deep_nesting_512", "commands": 1026, "check": 0, "emit_bfx_O0": 0, "emit_bfx_O1": 0, "O1_record_equals_bfx": true},
+   {"case": "deep_nesting_512_active", "commands": 1030, "check": 0, "emit_bfx_O0": 0, "emit_bfx_O1": 0, "O1_record_equals_bfx": true},
+   {"case": "empty", "commands": 0, "check": 0, "emit_bfx_O0": 0, "emit_bfx_O1": 0},
+   {"case": "overflow-after-close", "commands": 1048577, "check": 1, "emit_bfx_O0": 1, "emit_bfx_O1": 1},
+   {"case": "overflow-before-open", "commands": 1048577, "check": 1, "emit_bfx_O0": 1, "emit_bfx_O1": 1},
+   {"case": "unclosed-at-capacity", "commands": 1048576, "check": 1, "emit_bfx_O0": 1, "emit_bfx_O1": 1}
+  ],
+  "note": "identical to releases 0039 to 0046 except the two 1,048,577-command overflow cases, which now exit 1 (their bracket error) instead of 2, as the 268,435,456-command budget (MrxSiN/XAX#265) predicts; tests/compile/cases.json follows",
+  "new_edge": {
+   "commands": 268435457,
+   "state": "NOT RUN: a 256 MiB source, about two hours of check"
+  }
+ },
+ "threadshideads": {
+  "state": "EXECUTED (release 0047's chain, pin run, /root/work/rel0047/pin47.json); equal to releases 0039 to 0046",
+  "set": "tests/compile/threadshideads.json (ThreadsHideAds cf28f66, brainfuck/src)",
+  "all_match": true,
+  "runs": [
+   {"name": "core", "source_ok": true, "check": 0, "O0": {"exit": 0, "info_exit": 0, "matches_set": true}, "O1": {"exit": 0, "info_exit": 0, "matches_set": true}},
+   {"name": "detect", "source_ok": true, "check": 0, "O0": {"exit": 0, "info_exit": 0, "matches_set": true}, "O1": {"exit": 0, "info_exit": 0, "matches_set": true}},
+   {"name": "nested", "source_ok": true, "check": 0, "O0": {"exit": 0, "info_exit": 0, "matches_set": true}, "O1": {"exit": 0, "info_exit": 0, "matches_set": true}},
+   {"name": "pando", "source_ok": true, "check": 0, "O0": {"exit": 0, "info_exit": 0, "matches_set": true}, "O1": {"exit": 0, "info_exit": 0, "matches_set": true}},
+   {"name": "sanitize", "source_ok": true, "check": 0, "O0": {"exit": 0, "info_exit": 0, "matches_set": true}, "O1": {"exit": 0, "info_exit": 0, "matches_set": true}},
+   {"name": "text", "source_ok": true, "check": 0, "O0": {"exit": 0, "info_exit": 0, "matches_set": true}, "O1": {"exit": 0, "info_exit": 0, "matches_set": true}}
+  ]
+ },
+ "hanoi": {
+  "state": "NOT RUN for this pin"
+ }
+}

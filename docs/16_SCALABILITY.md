@@ -8,8 +8,8 @@ count field, so the wire format itself no longer caps a program; the limits belo
 
 | Resource | Public streaming entry | Private bounded seed |
 |---|---:|---:|
-| Raw source | 1,048,576 bytes | 65,533 bytes |
-| Instructions before optimization | 1,048,576 | 3,840 |
+| Raw source | 268,435,456 bytes | 65,533 bytes |
+| Instructions before optimization | 268,435,456 | 3,840 |
 | Balanced nesting | 32,768 | 255 |
 
 - **Bounded seed.** 16 tape cells per instruction, a one-byte depth, a u16
@@ -25,7 +25,7 @@ count field, so the wire format itself no longer caps a program; the limits belo
 
 ## 🧱 The native backend is the real ceiling today
 
-The frontend accepts 1,048,576 instructions, but the native XAX driver inside `bbc.exe`
+The frontend accepts 268,435,456 instructions, but the native XAX driver inside `bbc.exe`
 declines (exit 5) much smaller decisions. Measured 2026-10-29 with the BFX `02` `bbc.exe`
 on Windows, O0, by bisection on repeated patterns:
 
@@ -67,6 +67,11 @@ source that fits the frame fits the budget. The overflow fixtures in [tests/comp
 moved to the new edge: 1,048,577 commands give status 3 even when a bracket error comes first, and
 1,048,576 commands with an unmatched bracket give status 2
 ([evidence](../evidence/instruction_cap_2026-11-19.json)).
+
+**Raised (2026-11-30).** XAX release 0047 makes the budget 268,435,456 commands, a 256 MiB source
+([XAX#265](https://github.com/MrxSiN/XAX/issues/265)); the hosts reserve the large buffers and commit what a run
+touches. The two 1,048,577-command fixtures now return their bracket error (status 2). A source at the new edge is
+NOT RUN ([evidence](../evidence/xax_pin_0047_2026-11-30.json)).
 
 The six ThreadsHideAds programs now pass `check` and `emit-bfx` at O0 and O1. Their counts and record
 hashes are the [regression set](../tests/compile/threadshideads.json)

@@ -37,8 +37,8 @@ build\bbc.exe info < hello.bfx
 
 | | |
 |---|---|
-| Source size | 1 MiB |
-| Instructions (before folding) | 1,048,576 |
+| Source size | 256 MiB |
+| Instructions (before folding) | 268,435,456 |
 | Nesting depth | 32,768 |
 | Tape | 2,147,246,080 wrapping byte cells (2 GiB − 232 KiB), memory used only as touched |
 | Input, output | 65,536 bytes each |

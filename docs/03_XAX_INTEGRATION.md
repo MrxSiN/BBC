@@ -57,7 +57,7 @@ On any failure, discard every provisional buffer.
 
 The importer's record length goes in the first scratch u32. The private
 source-coordinator layout (source at offset 65,536, length at record offset 0)
-is internal; callers use `compile_bfx`. Source over 1 MiB is rejected before
+is internal; callers use `compile_bfx`. Source over 256 MiB is rejected before
 the tape is touched.
 
 ---

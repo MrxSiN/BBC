@@ -10,12 +10,13 @@ length 0; never publish their buffers.
 
 | Cases | Must return | Why |
 |---|---|---|
-| Two overflow cases | 3 (too big) | Even when a bracket error comes earlier |
+| Two old-edge cases (1,048,577 commands) | 2 (brackets) | Under the 256 MiB budget their bracket error decides |
 | Two exact-capacity cases | 2 (brackets) | Capacity is fine, brackets aren't |
 | Empty and binary cases | Exact valid BFX | Framing |
 
-The first two rows lock in the coordinator's cross-chunk error precedence. The capacity cases sit at the
-1,048,576-command budget: 1,048,577 commands overflow, 1,048,576 fit (XAX release 0037).
+The first two rows sat at the 1,048,576-command budget of XAX release 0037 (1,048,577 overflowed with status 3
+even after a bracket error). Since XAX release 0047 the budget is 268,435,456 commands; a fixture at that edge
+would be 256 MiB and is not in the repository (its run is NOT RUN, [evidence](../../evidence/xax_pin_0047_2026-11-30.json)).
 
 ---
 
