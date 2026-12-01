@@ -46,6 +46,7 @@ Updated **2026-11-11**.
   Android-hosted compiler. `bfc_call_v1` [shared libraries](25_NATIVE_COMPILE.md#-android-shared-libraries)
   build through XAX's SDK, not natively.
 - 📦 **Windows DLL packaging** and common helper loading are open.
+- 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are UNIMPLEMENTED: the [int32 profile design](26_INT32_PROFILE.md) plans BFX `03` with a profile byte.
 - 🐧 **Linux** is optional and not a target. Cross-compiling doesn't count.
 - 🧩 **XAX OI-49** (large ARM64 composite returns) is open; the importer avoids it.
 - 🏁 **Milestones:** M4 incomplete, M8 not achieved. No performance lead is claimed.
