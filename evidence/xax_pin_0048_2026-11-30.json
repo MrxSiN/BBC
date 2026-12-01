@@ -1,0 +1,23 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-11-30",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "f02b613d6bc7db46f021aa81de00aeb07728455c",
+ "xax_note": "XAX main after the release 0048 merge (MrxSiN/XAX#285): the store-load binary search (#279), JNI calls on Android v5 and the JNI form (#280, ADR-439), the android-arm64-jni:<symbol> target (#281), the callback liveness budget, status 6 (#282), the Windows DLL host ABI (#283)",
+ "bbc_exe": {
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0048's chain, rel48b.sh)",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "9f04325a8162accc5070a0f61939e90ecaa1c73c5a2b5c28d0ce83524bb180d8",
+  "request_sha256": "3afc86dfa84b845b1e071c8a48d2336402378debcd854b42f4dc70c284e3e4d5",
+  "sha256": "09ec90407b894387e22f0f535e9b61a38344638c5e92a811341ce8fd29a89833",
+  "bytes": 38917632,
+  "seconds": 220
+ },
+ "pin_fixtures": {
+  "state": "EXECUTED (WSL 2, pinrun.py)",
+  "result": "the same as the 0047 pin: capacity fixtures as in 0047 (the two 1,048,577-command cases exit 1), ThreadsHideAds' six programs match the regression set at O0 and O1"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: neither phone answered adb on 2026-11-30"
+ }
+}
