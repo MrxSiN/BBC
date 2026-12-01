@@ -50,11 +50,12 @@ Updated **2026-11-11**.
 - 🐧 **Linux** is optional and not a target. Cross-compiling doesn't count.
 - 🧩 **XAX OI-49** (large ARM64 composite returns) is open; the importer avoids it.
 - 🏁 **Milestones:** M4 incomplete, M8 not achieved. No performance lead is claimed.
-- 📏 **Instruction budget** is 1,048,576 before folding, the source limit, since XAX release 0037
-  ([XAX#55](https://github.com/MrxSiN/XAX/issues/55)): `check` and `emit-bfx` take the ThreadsHideAds
+- 📏 **Instruction budget** is 268,435,456 before folding (256 MiB), the source limit, since XAX release 0047
+  ([XAX#265](https://github.com/MrxSiN/XAX/issues/265); 1,048,576 since release 0037, [XAX#55](https://github.com/MrxSiN/XAX/issues/55)):
+  `check` and `emit-bfx` take the ThreadsHideAds
   policies (up to 296,307 commands, [BBC#4](https://github.com/MrxSiN/BBC/issues/4)). Native O0
   builds of decisions that large still meet XAX OI-54 ([scalability](16_SCALABILITY.md)).
-- 📏 **Fixed limits remain** on source (1 MiB), instructions (1,048,576), nesting (32,768),
+- 📏 **Fixed limits remain** on source (256 MiB), instructions (268,435,456), nesting (32,768),
   input/output (64 KiB), the importer's record view and the native driver: since
   2026-11-07 mandelbrot O0 and hanoi O1 build on Windows and, since XAX ledger 0020, the
   depth-512 active-loop program builds on Android ARM64, but hanoi O0 still declines (its

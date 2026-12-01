@@ -1,13 +1,13 @@
 {
  "format": "bbc-xax-pin-v1",
  "repository": "https://github.com/MrxSiN/XAX",
- "commit": "299f82f07f06ee12493a6e40e01ff7786bed80f8",
- "release": "0046",
+ "commit": "8b7125d0a4a36100cda974aa5535b31f46d8329f",
+ "release": "0047",
  "bbc_exe": {
   "request": "compiler/integration/bfx/bbc_request.xax",
   "compiler": "compiler/bootstrap/windows/xaxc-windows-x86_64.exe",
-  "compiler_sha256": "0bdc77db61b8fa887eb72e9e30cb0363567aeb414763d4973e512a99c6883272",
-  "sha256": "831aa40e2f8093915b8a9d219921344c9495848d7efd5a45e90ccb3dc77c0d60",
-  "bytes": 38411264
+  "compiler_sha256": "62bad063ce13866390f1de09192206b76b62100102481f390e296cc37c5de834",
+  "sha256": "9620f322d8133dd24ad60339d3340c56283afe6f3fe7e0cb8bfad6407f84c3e1",
+  "bytes": 38774784
  }
 }
