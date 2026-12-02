@@ -1,0 +1,15 @@
+{
+  "schema": "bbc-evidence-v1",
+  "date": "2026-12-02",
+  "what": "BFX 03 (profile byte) in the bounded seed and the fixtures; XAX issue #266, release 0049",
+  "tools": {
+    "interpreter": "an independent byte-profile Brainfuck interpreter outside this repository (wrapping cells, 0 after end of input)",
+    "bbc.exe": "448f9984752198f6f7c2a666dfee1ed3ec8a1c5271d9a11a6dd3e88e4401b4df (XAX release 0049 candidate, MrxSiN/XAX#286; not pinned yet)"
+  },
+  "results": [
+    {"status": "EXECUTED", "what": "compiler.bf before the change on the 12 tests/bfx requests", "outcome": "12 of 12 equal the old fixtures"},
+    {"status": "EXECUTED", "what": "compiler.bf after the change on the 12 tests/bfx requests", "outcome": "12 of 12 equal the new fixtures (the old bytes with id 03 and profile 00 inserted)"},
+    {"status": "EXECUTED", "what": "bbc.exe emit-bfx -O1 of tests/compile deep_nesting_512 and deep_nesting_512_active", "outcome": "bodies identical to the old fixtures; only the header changed"},
+    {"status": "EXECUTED", "what": "the exact examples of docs/02_BFX_CONTRACT.md through bbc.exe emit-bfx", "outcome": "all equal"}
+  ]
+}

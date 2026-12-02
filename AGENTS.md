@@ -37,7 +37,7 @@ Leave unrelated working-tree edits alone.
 - Read the [BFX spec](docs/02_BFX_CONTRACT.md), [profile](docs/01_BRAINFUCK_PROFILE.md),
   [bootstrap](docs/04_BOOTSTRAP.md) and [status](docs/05_STATUS.md) first.
   Keep semantics, framing, ownership and failures unless a tested change is intended.
-- One format: magic `42 46 58 00`, id `02`, body, `FF` END, `.bfx`; no count field.
+- One format: magic `42 46 58 00`, id `03`, profile byte, body, `FF` END, `.bfx`; no count field.
   Exactly that id is emitted and accepted. No legacy decoder or fallback. All levels,
   sizes and targets share it.
 - **BBC's driver is always XAX's current production driver.** The XAX driver inside `bbc.exe`

@@ -3,9 +3,12 @@
 > A second cell profile next to the byte profile: signed 32-bit cells that fault
 > instead of wrapping. Asked in [BBC#15](https://github.com/MrxSiN/BBC/issues/15).
 
-**State: UNIMPLEMENTED.** This page is the design and the migration plan. Nothing
-below is emitted, decoded or executed yet. The [byte profile](01_BRAINFUCK_PROFILE.md)
-and [BFX `02`](02_BFX_CONTRACT.md) remain the only things that exist.
+**State: PARTLY IMPLEMENTED (XAX release 0049, 2026-12-02).** BFX `03` is the format
+for everything, and `bbc compile|bind|emit-bfx … --cells int32` runs checked int32 cells on
+`windows-x86_64` and `android-arm64` (statuses 4 and 5, every step checked). Not yet: the
+folded CLEAR and ADD below (an int32 record is always the unfolded `-O0` body), the
+callback targets (they decline the flag), and `fold.bf`'s profile rules. XAX's side:
+[INT32.md](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/INT32.md).
 
 ---
 
