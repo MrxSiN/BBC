@@ -2,25 +2,25 @@
  "format": "bbc-xax-pin-evidence-v1",
  "date": "2026-12-03",
  "pin": "XAX_PIN.json",
- "xax_commit": "ae1b6ca90504c51b6a69e9d394e2f754e716679e",
- "xax_note": "Head of XAX's release 0049 rotation (MrxSiN/XAX#291, stacked on #286-#290), not yet merged into main: checked int32 cells and BFX 03 (#266), the JVM class carrier (#243), hanoi with int32 cells (ADR-442). Move the commit to the release 0049 merge commit once it lands; the tree is the same.",
+ "xax_commit": "0f257713fc217f453695a559fe890ad1737ac11a",
+ "xax_note": "Head of XAX's release 0049 rotation (MrxSiN/XAX#294, stacked on #286-#292), not yet merged into main: checked int32 cells and BFX 03 (#266), the JVM class carrier (#243), hanoi with int32 cells (ADR-442) and its verify fix (#292). Move the commit to the release 0049 merge commit once it lands; the tree is the same.",
  "bbc_exe": {
-  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0049's chain, rel49b.sh)",
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0049's second chain, rel49b-2.sh)",
   "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
-  "compiler_sha256": "62634d8127dfa27ee2cb5fa144a87e62b1ee8a6545665eb6eec1de5f2109e515",
-  "request_sha256": "66f3e07486948d9d719d213c5595f5244af647191663ee6545821b115a9decec",
-  "sha256": "d5c3ea2d7a61a809e22af99cef79e6567602844a8dc7ad4c80c90da75de66055",
+  "compiler_sha256": "d3f14cb3b0b628de56e581213d3b8ec91d2ca14b7ce77135fe6fdabcff8cd9d6",
+  "request_sha256": "411c7479750c1c36f9b0a4767dbc4955d885fd99c73056c3c17de5a6d94e209d",
+  "sha256": "9f1a45083dbee5f288d220e5a6231474b3b27a9b8b6c1376804bd9b2f9ada435",
   "bytes": 39206400,
-  "seconds": 236,
-  "reproduced": "the same bytes as the bbc.exe built from the 0049 candidate in XAX#290"
+  "seconds": 229,
+  "reproduced": "the same bytes as the bbc.exe built on Windows 11 from the fixed request in XAX#292"
  },
  "pin_fixtures": {
-  "state": "EXECUTED (WSL 2, pinrun.py, with BBC#21's fixtures)",
+  "state": "EXECUTED (WSL 2, pinrun.py, with BBC#21's fixtures); the same results as with the first 0049 run's bbc.exe",
   "result": "capacity fixtures as in 0048 (the 1,048,576- and 1,048,577-command cases exit 1); both tests/compile O1 records equal the BFX 03 fixtures; ThreadsHideAds' six programs at O0 and O1 give BFX 03 records whose bodies equal the 0048 regression set byte for byte, so threadshideads.json now holds the 03 hashes (one byte longer each)"
  },
  "int32": {
-  "state": "EXECUTED on Windows 11 with this bbc.exe (XAX#290)",
-  "result": "hanoi compiles with --cells int32 and as bytes; both executables print expected.out"
+  "state": "EXECUTED on Windows 11 with this bbc.exe (XAX#292)",
+  "result": "hanoi -O0 compiles with --cells int32 and as bytes; both executables are byte-identical to the earlier 0049 builds and print expected.out"
  },
  "xax_native_check": {
   "state": "NOT RUN: neither phone answered adb on 2026-12-03"
