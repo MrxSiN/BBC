@@ -4,28 +4,30 @@
 
 One format for every optimization level, source size and target. What the
 program *does* is defined by the [Brainfuck profile](01_BRAINFUCK_PROFILE.md).
-The current format id is **`02`** (2026-10-29). Id `01` records are rejected
-outright: recompile old sources, don't patch headers.
+The current format id is **`03`** (2026-12-02, XAX release 0049): id `02` plus a
+profile byte. Ids `01` and `02` are rejected outright: recompile old sources, don't
+patch headers.
 
 ---
 
 ## 🧱 Record
 
 ```text
-Success: 42 46 58 00 | 02 | 00     | body | FF
-Failure: 42 46 58 00 | 02 | status
+Success: 42 46 58 00 | 03 | profile | 00     | body | FF
+Failure: 42 46 58 00 | 03 | profile | status
 ```
 
 | Bytes | Field | Value |
 |---|---|---|
 | 0–3 | Magic | `42 46 58 00` (`BFX` + NUL) |
-| 4 | Format id | Exactly `02` (the byte, not ASCII `2`) |
-| 5 | Producer status | 0 = success, anything else = failure |
-| 6 … n−2 | Body | Instructions, each an opcode byte and its operands |
+| 4 | Format id | Exactly `03` (the byte, not ASCII `3`) |
+| 5 | Profile | `00` byte cells, `01` checked int32 cells ([int32 profile](26_INT32_PROFILE.md)); anything else is rejected |
+| 6 | Producer status | 0 = success, anything else = failure |
+| 7 … n−2 | Body | Instructions, each an opcode byte and its operands |
 | n−1 | END | `FF`, the last byte of every success |
 
-- ✅ A success is the 6-byte header, the body and `FF`; its body length is the
-  record length minus 7. A failure is exactly 6 bytes.
+- ✅ A success is the 7-byte header, the body and `FF`; its body length is the
+  record length minus 8. A failure is exactly 7 bytes.
 - 📏 **No count field.** The record carries no width that could cap a program;
   its length is whatever the transport delivered. The id `01` u32 count is gone.
 - 🚫 No padding, no extra fields, no trailing bytes after END.
@@ -83,6 +85,7 @@ data is untrusted. Operand bytes are never read as instructions.
 | 4 | Too big |
 | 5 | Invalid opcode or truncated operand |
 | 6 | Unmatched brackets |
+| 7 | Unsupported profile |
 
 These are separate from producer status codes. XAX keeps runtime checks for every
 offset access; it never trusts a producer's claim that an access is in range.
@@ -100,7 +103,7 @@ record view accepts 268,435,456 body bytes and the public entry 256 MiB of sourc
 | Public entry (`stream_chunks.bf` + `fold.bf` + XAX) | 268,435,456 bytes | 268,435,456 before folding | 32,768 |
 | Private bounded seed (`compiler.bf`) | 65,533 bytes | 3,840 | 255 |
 
-Both emit BFX `02`. The compiled program's tape is 2,147,246,080 bytes, committed as
+Both emit BFX `03` with profile `00`; `bbc --cells int32` makes XAX emit profile `01`. The compiled program's tape is 2,147,246,080 bytes, committed as
 touched ([XAX dynamic tape](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/DYNAMIC_TAPE.md)).
 
 ---
@@ -129,11 +132,12 @@ The streaming coordinator uses private BBCS packets. Those are not BFX.
 
 | Input | BFX bytes |
 |---|---|
-| Empty program | `42 46 58 00 02 00 FF` |
-| `+` (O0) | `42 46 58 00 02 00 2B FF` |
-| `+` (O1) | `42 46 58 00 02 00 01 00 01 FF` |
-| `[->+<]` (O1) | `42 46 58 00 02 00 5B 02 01 01 00 5D FF` |
-| Unmatched bracket | `42 46 58 00 02 02` |
-| Missing terminator | `42 46 58 00 02 01` |
+| Empty program | `42 46 58 00 03 00 00 FF` |
+| `+` (O0) | `42 46 58 00 03 00 00 2B FF` |
+| `+` (O1) | `42 46 58 00 03 00 00 01 00 01 FF` |
+| `[->+<]` (O1) | `42 46 58 00 03 00 00 5B 02 01 01 00 5D FF` |
+| `+` (O0, `--cells int32`) | `42 46 58 00 03 01 00 2B FF` |
+| Unmatched bracket | `42 46 58 00 03 00 02` |
+| Missing terminator | `42 46 58 00 03 00 01` |
 
 Binary fixture pairs: [tests/bfx](../tests/bfx/README.md).

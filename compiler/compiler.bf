@@ -1,7 +1,7 @@
 # BBC portable compiler
 # PURPOSE Validate framed source and emit a BFX module
 # INPUT Raw little endian source length then source then byte one
-# OUTPUT BFX magic version two status then commands and the end byte on success
+# OUTPUT BFX magic then id three then profile zero then status then commands and the end byte on success
 # LIMIT At most three thousand eight hundred forty commands
 # LIMIT At most two hundred fifty five nested loops
 # LAYOUT Each slot has sixteen cells and slot zero is a sentinel
@@ -160,13 +160,13 @@
 >[[-]<<<<<<[-]+++>>>>>>]
 >>[[-]<<<<<<<<[-]+>>>>>>>>]
 
-# Emit canonical BFX magic and wire identifier two after validation
+# Emit canonical BFX magic and wire identifier three and byte profile zero after validation
 <<<<<<<<<<<<<[-]
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 ++.
 ++++.
 ++++++++++++++++++.
-[-].++.
+[-].+++.---.
 >>>>>.
 
 # Emit payload and the end byte only when status is zero
