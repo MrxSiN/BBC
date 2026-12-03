@@ -1,0 +1,32 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-03",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "95ea906a3181bf8552759bcf964b7c3dbe1ad6fd",
+ "xax_note": "XAX main after the release 0049 merge (MrxSiN/XAX#295): checked int32 cells and BFX 03 (#266, #286), ADR-441 (#287), the JVM class carrier (#243, #288), hanoi with int32 cells (ADR-442, #289) and its verify fix (#292), the rotation (#294)",
+ "bbc_exe": {
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0049's second chain, rel49b-2.sh)",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "d3f14cb3b0b628de56e581213d3b8ec91d2ca14b7ce77135fe6fdabcff8cd9d6",
+  "request_sha256": "411c7479750c1c36f9b0a4767dbc4955d885fd99c73056c3c17de5a6d94e209d",
+  "sha256": "9f1a45083dbee5f288d220e5a6231474b3b27a9b8b6c1376804bd9b2f9ada435",
+  "bytes": 39206400,
+  "seconds": 229,
+  "reproduced": "the same bytes as the bbc.exe built on Windows 11 from the fixed request in XAX#292"
+ },
+ "pin_fixtures": {
+  "state": "EXECUTED (WSL 2, pinrun.py, with BBC#21's fixtures); the same results as with the first 0049 run's bbc.exe",
+  "result": "capacity fixtures as in 0048 (the 1,048,576- and 1,048,577-command cases exit 1); both tests/compile O1 records equal the BFX 03 fixtures; ThreadsHideAds' six programs at O0 and O1 give BFX 03 records whose bodies equal the 0048 regression set byte for byte, so threadshideads.json now holds the 03 hashes (one byte longer each)"
+ },
+ "int32": {
+  "state": "EXECUTED on Windows 11 with this bbc.exe (XAX#292)",
+  "result": "hanoi -O0 compiles with --cells int32 and as bytes; both executables are byte-identical to the earlier 0049 builds and print expected.out"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: neither phone answered adb on 2026-12-03"
+ },
+ "fixtures_decode": {
+  "state": "EXECUTED on Windows 11 with this bbc.exe",
+  "result": "bbc info on the 12 tests/bfx and 2 tests/compile BFX 03 fixtures: the valid ones exit 0 with the listed instruction counts, the five error records exit 1, as with the 0048 bbc.exe on the 02 fixtures; tests/*.bf check exit 0"
+ }
+}
