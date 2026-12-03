@@ -1,7 +1,7 @@
 {
  "format": "bbc-xax-pin-v1",
  "repository": "https://github.com/MrxSiN/XAX",
- "commit": "0f257713fc217f453695a559fe890ad1737ac11a",
+ "commit": "95ea906a3181bf8552759bcf964b7c3dbe1ad6fd",
  "release": "0049",
  "bbc_exe": {
   "request": "compiler/integration/bfx/bbc_request.xax",

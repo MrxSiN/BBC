@@ -2,8 +2,8 @@
  "format": "bbc-xax-pin-evidence-v1",
  "date": "2026-12-03",
  "pin": "XAX_PIN.json",
- "xax_commit": "0f257713fc217f453695a559fe890ad1737ac11a",
- "xax_note": "Head of XAX's release 0049 rotation (MrxSiN/XAX#294, stacked on #286-#292), not yet merged into main: checked int32 cells and BFX 03 (#266), the JVM class carrier (#243), hanoi with int32 cells (ADR-442) and its verify fix (#292). Move the commit to the release 0049 merge commit once it lands; the tree is the same.",
+ "xax_commit": "95ea906a3181bf8552759bcf964b7c3dbe1ad6fd",
+ "xax_note": "XAX main after the release 0049 merge (MrxSiN/XAX#295): checked int32 cells and BFX 03 (#266, #286), ADR-441 (#287), the JVM class carrier (#243, #288), hanoi with int32 cells (ADR-442, #289) and its verify fix (#292), the rotation (#294)",
  "bbc_exe": {
   "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0049's second chain, rel49b-2.sh)",
   "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
@@ -24,5 +24,9 @@
  },
  "xax_native_check": {
   "state": "NOT RUN: neither phone answered adb on 2026-12-03"
+ },
+ "fixtures_decode": {
+  "state": "EXECUTED on Windows 11 with this bbc.exe",
+  "result": "bbc info on the 12 tests/bfx and 2 tests/compile BFX 03 fixtures: the valid ones exit 0 with the listed instruction counts, the five error records exit 1, as with the 0048 bbc.exe on the 02 fixtures; tests/*.bf check exit 0"
  }
 }
