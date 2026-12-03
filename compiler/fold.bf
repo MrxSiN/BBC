@@ -29,6 +29,7 @@
 # Emitted operations  all offsets are signed bytes relative to the pointer
 #   01 d k  add k to the cell at offset d        bounds checked
 #   02 d k  add k times the current cell to offset d   bounds checked
+#   05 d k  as 02 but only when the current cell is nonzero  checked only then
 #   03 d    bounds check offset d
 #   04 n    move the pointer by n                 bounds checked
 #   00      clear the current cell
@@ -41,8 +42,8 @@
 #
 # A loop whose body is one segment that returns to offset zero and changes
 # that cell by one or minus one runs exactly x or 256 minus x times  It becomes
-# a guarded multiply form  open  checks and multiplies  clear  close
-# The guard keeps the checks conditional on entering the loop
+# a multiply form  05 multiplies  05 with factor zero for checks  clear
+# Each 05 checks only when the current cell is nonzero  as the loop entry did
 #
 # ======== init
 >>>>>>>>>>>>>>>>+  slot 0 field A
@@ -108,7 +109,7 @@
 >[->>>>+>+<<<<<]>>>>>[-<<<<<+>>>>>]<[[-]<<<<<<<<<<<<<<<<<<<<<<<<<<<<[->>>>>>>>>>>>>>>>>>>>>>>>>>+>>>+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<]>>>>>>>>>>>>>>>>>>>>>>>>>>>>>[-<<<<<<<<<<<<<<<<<<<<<<<<<<<<<+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>]>>>[-<<<<<<+>>>+>>>]<<<[->>>+<<<]<]  M counts visited neighbours when folding
 <<<<<<<<<<<<[>>>>>>>>[-<<<<<<<<<<<<<<<<+>>>>>>>>>>>>>>>>]>>[-<<<<<<<<<<<<<<<<+>>>>>>>>>>>>>>>>]<<<<<<<<<<<<<<<<<<<<<<<<<<]  carry S and M to the slot before the first visited
 >>>>>>>>[->>>>>>>>>>>>>>>>+<<<<<<<<<<<<<<<<]>>[->>>>>>>>>>>>>>>>+<<<<<<<<<<<<<<<<]<<<<<<<<<<>>>>>>>>>>>>>>>>  and onto the first visited slot
->>>>>>>>>>[->>+>+<<<]>>>[-<<<+>>>]<[[-]>>+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]<<]<<<<<<<<<<<<  guarded multiply form opens
+>>>>>>>>>>[->>+>+<<<]>>>[-<<<+>>>]<[-]<<<<<<<<<<<<  a folded loop opens nothing
 [  walk every visited slot from the left
 >>>>>>>>[->+>>>>+<<<<<]>>>>>[-<<<<<+>>>>>]<<<<  LR is a copy of S
 [[-]<<<<<<<[->>>>>>>>>>+>+<<<<<<<<<<<]>>>>>>>>>>>[-<<<<<<<<<<<+>>>>>>>>>>>]<>+<[>-]>[<<<<<<+>>>>>>->]<<[-]<<<]  P marks the skipped centre when folding
@@ -118,20 +119,20 @@
 <<<<<<<<[->>>>>>>>>>>+>+<<<<<<<<<<<<]>>>>>>>>>>>>[-<<<<<<<<<<<<+>>>>>>>>>>>>]<  X is a copy of D
 [  delta nonzero
 [-]<<<<<->>>>>  no else
->>+<<<<<<[->>>>+>+<<<<<]>>>>[-<<<<+>>>>]>[[-]>+<]>.[-]  opcode one or two
+>>+<<<<<<[->>>>+>+<<<<<]>>>>[-<<<<+>>>>]>[[-]>++++<]>.[-]  opcode one or five
 <<<<<<<<<<<<.  offset
 >>>>>>[->>>>+>+<<<<<]>>>>>[-<<<<<+>>>>>]<  X is a copy of S
 -->+<[>-]>[<<<<<<<<<<<<[->>>>>>>>>>>>>-<<<<<<<<<<<<<]>>>>>>>>>>>>>[-<<<<<<<<<<<<<+>>>>>>>>>>>>>]<<>->]<<++[-]  negate D for an incrementing counter
 <<<<<<<<<<<.>>>>>>>>>>>  factor
 ]
-<<<<<[-<<<[->>>>>>>>+>+<<<<<<<<<]>>>>>>>>>[-<<<<<<<<<+>>>>>>>>>]<[[-]>>+++.[-]<<<<<<<<<<<<.>>>>>>>>>>]<<<<<]  otherwise a check if marked
+<<<<<[-<<<[->>>>>>>>+>+<<<<<<<<<]>>>>>>>>>[-<<<<<<<<<+>>>>>>>>>]<[[-]<<<<[->>>>+>+<<<<<]>>>>>[-<<<<<+>>>>>]<[[-]>>++<<]>>+++.[-]<<<<<<<<<<<<.>>>>>>[->>>>+>+<<<<<]>>>>>[-<<<<<+>>>>>]<[[-]>>.<<]]<<<<<]  otherwise a check if marked  a zero multiply when folded
 >>
 ]
 <<<<<<<<[-]>>>[-]  clear D and CK
 >>>>[->>>>>>>>>>>>>>>>+<<<<<<<<<<<<<<<<]>>[->>>>>>>>>>>>>>>>+<<<<<<<<<<<<<<<<]  carry S and M on
 >>>>>>  next slot V
 ]
->>>>>>>>[[-]>>>>>>.<<<<<<]>>[[-]>>>>+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++.[-]<<<<]  folded form ends with clear and a guard close
+>>>>>>>>[[-]>>>>>>.<<<<<<]>>[-]  folded form ends with a clear
 <<<<<<<<<<<<<<<<<<<<<[<<<<<<<<<<<<<<<<]  scan back to the cursor
 <<<[->>>>>>>>>>+>+<<<<<<<<<<<]>>>>>>>>>>>[-<<<<<<<<<<<+>>>>>>>>>>>]<[[-]>>++++.[-]<<<<<<<<<<<<.>>>>>>>>>>]  a nonzero final offset is a move
 <[->+>+<<]>>[-<<+>>]<  X is a copy of K
