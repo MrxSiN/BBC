@@ -2,7 +2,7 @@
 
 > What works today, what doesn't yet, and where the proof lives.
 
-Updated **2026-11-11**.
+Updated **2026-12-03**.
 
 ---
 
@@ -16,7 +16,7 @@ Updated **2026-11-11**.
 | **Correctness** | 93 programs × O0/O1 × 2 targets: 372 of 372 builds and 488 runs match an independent interpreter under Wine and `qemu-aarch64` ([2026-11-08, after XAX ledger 0023](../evidence/production_driver_0023_2026-11-08.json)) |
 | **BFX `02`** | 26 programs × O0/O1 on Windows: 52 builds and runs match; Android builds only (no device attached) ([fold_v2.json](../evidence/fold_v2.json)) |
 | **Competitors** | All 18 [benchmark](08_BENCHMARKS.md) programs give correct output |
-| **Devices** | Android: 18 programs × O0/O1 built by the current `bbc.exe` run correctly on a Pixel 8 Pro (70 of 72 builds; mandelbrot O0 declines), and mandelbrot and factor now beat brainfry there ([2026-11-11](../evidence/android_device_benchmark_2026-11-11.json)). Windows 11: `bbc.exe` itself crashes at start ([XAX OI-56](https://github.com/MrxSiN/XAX/blob/main/XAX_OPEN_ISSUES.md)); see below |
+| **Devices** | Android: 18 programs × O0/O1 built by the 2026-11-11 `bbc.exe` run correctly on a Pixel 8 Pro (70 of 72 builds; mandelbrot O0 declines), and mandelbrot and factor now beat brainfry there ([2026-11-11](../evidence/android_device_benchmark_2026-11-11.json)). Windows 11: the release 0049 `bbc.exe` starts and its outputs run ([2026-12-03](25_NATIVE_COMPILE.md#-pinned-to-xax-release-0049-2026-12-03); XAX OI-56 is closed) |
 | **Self-hosting** | Three identical native own-source frontend generations on each target |
 | **Tape** | 2,147,246,080 cells, committed as touched. A 130,050-cell walk runs natively on Windows 11 and on a Pixel 8 Pro at O0 and O1; both edges still fail at the first crossing ([XAX dynamic tape](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/DYNAMIC_TAPE.md)) |
 
@@ -25,11 +25,6 @@ Updated **2026-11-11**.
 ---
 
 ## 🚧 Not yet
-
-- 💥 **`bbc.exe` does not start on real Windows 11.** The natively built compiler takes a 78 KB stack frame
-  without a stack probe and faults (`0xC0000005`); Wine commits the whole stack, so every Wine check passes.
-  A copy with its header's stack commit raised works and made the 2026-11-11 device builds. The fix belongs in
-  XAX's Windows code generation ([XAX OI-56](https://github.com/MrxSiN/XAX/blob/main/XAX_OPEN_ISSUES.md)).
 
 - 🐢 **Heavy compute still trails.** With packed decision lengths (2026-10-31) the Windows
   backend keeps values in registers: Mandelbrot O1 takes 1.08 s (was 7.66 s) vs 0.33–0.93 s
@@ -45,8 +40,15 @@ Updated **2026-11-11**.
 - 📱 **Android:** no off-main-thread worker for unbounded programs; no
   Android-hosted compiler. `bfc_call_v1` [shared libraries](25_NATIVE_COMPILE.md#-android-shared-libraries)
   build through XAX's SDK, not natively.
-- 📦 **Windows DLL packaging** and common helper loading are open.
-- 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are UNIMPLEMENTED: the [int32 profile design](26_INT32_PROFILE.md) plans BFX `03` with a profile byte.
+- 📦 **Windows DLLs:** a host links the `windows-x86_64-io` DLL (`bfc_io_v1`, one callback per `,` and `.`, a
+  liveness budget; [XAX CALLBACKS.md](https://github.com/MrxSiN/XAX/blob/95ea906a3181bf8552759bcf964b7c3dbe1ad6fd/compiler/integration/bfx/CALLBACKS.md)).
+  No plain-form DLL, no COFF object, and no 32-bit x86 Windows target (XAX ADR-441,
+  [XAX#269](https://github.com/MrxSiN/XAX/issues/269)).
+- 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are PARTLY IMPLEMENTED since XAX
+  release 0049: `--cells int32` runs on `windows-x86_64` and `android-arm64`, unfolded only. Open: `fold.bf`'s int32
+  rules (blocked until XAX lowers int32 CLEAR and ADD, [XAX#266](https://github.com/MrxSiN/XAX/issues/266)) and int32
+  in the `-io` callback forms, which decline it because statuses 4 and 5 already mean something there
+  ([int32 profile](26_INT32_PROFILE.md)).
 - 🐧 **Linux** is optional and not a target. Cross-compiling doesn't count.
 - 🧩 **XAX OI-49** (large ARM64 composite returns) is open; the importer avoids it.
 - 🏁 **Milestones:** M4 incomplete, M8 not achieved. No performance lead is claimed.

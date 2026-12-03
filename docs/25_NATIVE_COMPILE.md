@@ -21,6 +21,17 @@ build\bbc.exe compile windows-x86_64 program.exe < program.bf
 ```
 
 - O1 is the default. Source is raw binary stdin.
+- `--cells int32`, anywhere after the program name, builds checked signed 32-bit cells
+  ([int32 profile](26_INT32_PROFILE.md)); `-O1` then gives the same program as `-O0`.
+
+| Target | Output |
+|---|---|
+| `windows-x86_64`, `android-arm64` | An executable; the whole input up front, output at the end |
+| `windows-x86_64-io`, `android-arm64-io` | A decision that calls its host for every `,` and `.` (on Windows a DLL exporting `bfc_io_v1`); no `--cells int32` yet |
+| `android-arm64-jni:<symbol>` | A shared object whose export is the Java method `<symbol>` |
+
+Host ABIs: XAX [CALLBACKS.md](https://github.com/MrxSiN/XAX/blob/95ea906a3181bf8552759bcf964b7c3dbe1ad6fd/compiler/integration/bfx/CALLBACKS.md)
+and [JNI.md](https://github.com/MrxSiN/XAX/blob/95ea906a3181bf8552759bcf964b7c3dbe1ad6fd/compiler/integration/bfx/JNI.md).
 - Next to the executable you also get `<output>.xax` (the verified build snapshot)
   and `<output>.provenance`.
 - On any failure all three files are deleted.
@@ -53,6 +64,20 @@ step verifies its own inputs; the edit record is never trusted. That driver is a
 current production `xax_compiler_driver_general.xax` plus only the Windows hosting layer
 (process entry, file I/O, lazily committed views). When the production driver changes,
 `bbc.exe` is rebuilt from it and BBC's checks rerun ([rules](../AGENTS.md#-contracts)).
+
+---
+
+## 🔢 Pinned to XAX release 0049 (2026-12-03)
+
+- **Build (EXECUTED, Windows 11):** the pinned compiler (`d3f14cb3…`) resolved and built `bbc_request.xax` at
+  `95ea906` in 3 min 46 s; `bbc.exe` is 39,206,400 bytes, SHA-256 `9f1a4508…`, equal to [`XAX_PIN.json`](../XAX_PIN.json).
+  It starts on Windows 11 and its usage text names all five targets.
+- **Host requests:** use the `bbc-*.xax` files of the pinned XAX commit (`compiler/integration/bfx/`), including
+  the `-io` and `-jni` ones; without `bbc-windows-x86_64-io.xax` next to `bbc.exe`, `-io` builds fail with exit 3.
+- **Checks (EXECUTED, Windows 11, `windows-x86_64`, O1):** a multiply loop to 65 then `.` prints `41` in both profiles;
+  `+[-]` then a loop to 49 prints `31` in both; `-.` prints `FF` with byte cells and exits 5 with `--cells int32`, as designed.
+  `windows-x86_64-io` builds a 2,048-byte DLL; with `--cells int32` it is declined (exit 4). The DLL was not loaded by
+  a host here, and Android outputs were not built.
 
 ---
 

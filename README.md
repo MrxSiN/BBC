@@ -28,6 +28,8 @@ build\bbc.exe info < hello.bfx
 ```
 
 - `-O1` (default) folds straight code into offset instructions and simple counted loops into multiplies. `-O0` keeps every instruction.
+- Targets: `windows-x86_64`, `android-arm64`, the host-callback forms `windows-x86_64-io` (a DLL) and `android-arm64-io`, and `android-arm64-jni:<symbol>` ([targets](docs/25_NATIVE_COMPILE.md#-use)).
+- `--cells int32` gives checked signed 32-bit cells instead of wrapping bytes ([int32 profile](docs/26_INT32_PROFILE.md)).
 - Discard the output if the exit code isn't 0 ([exit codes](docs/25_NATIVE_COMPILE.md#-use)).
 - In PowerShell, wrap commands in `cmd /d /c "..."` so redirection stays binary.
 
@@ -40,9 +42,9 @@ build\bbc.exe info < hello.bfx
 | Source size | 256 MiB |
 | Instructions (before folding) | 268,435,456 |
 | Nesting depth | 32,768 |
-| Tape | 2,147,246,080 wrapping byte cells (2 GiB − 232 KiB), memory used only as touched |
-| Input, output | 65,536 bytes each |
-| End of input | Reads 0 |
+| Tape | 2,147,246,080 wrapping byte cells (2 GiB − 232 KiB), memory used only as touched; 536,811,520 cells with `--cells int32` |
+| Input, output | 65,536 bytes each; no limit in the `-io` callback forms, where the host streams every byte |
+| End of input | Reads 0; the `-io` forms stop with status 4 when the host ends the input |
 
 ---
 
@@ -102,12 +104,15 @@ More: [XAX integration](docs/03_XAX_INTEGRATION.md) · [native compile](docs/25_
 - ✅ Native single-process compile for Windows x86-64 and Android ARM64; `bbc.exe` holds
   XAX's current production driver and is built by XAX's own compiler (2026-11-07).
 - ✅ 372 of 372 builds and 488 runs match an independent interpreter under Wine and
-  `qemu-aarch64`; the new build has not run on a Windows PC or a Pixel yet.
+  `qemu-aarch64` (2026-11-08); the release 0049 `bbc.exe` starts on Windows 11 and its outputs run there (2026-12-03).
+- 🔌 Host-callback forms (`-io`, a Windows DLL), a JNI form and checked int32 cells (`--cells int32`, unfolded) since
+  XAX releases 0047–0049.
 - 🐢 Heavy compute still trails Awib (mandelbrot about 1.1 s under Wine vs 0.35 s native) but beats brainfry's Windows
   output on mandelbrot; scan loops already compile to tight loops, so no scan instruction is planned.
-- 🚫 hanoi (54 KB of source) is declined at O0 by XAX's native backend (XAX OI-54); mandelbrot O0,
-  hanoi O1 and the depth-512 active-loop program on Android ARM64 now build.
-- 🚧 Android worker thread, Windows DLLs and an Android-hosted compiler are open.
+- 🏗️ hanoi (54 KB of source) builds at O0 for Windows x86-64 since XAX ledger 0045 (318 s, XAX OI-54); Android
+  ARM64 O0 is still open there.
+- 🚧 Android worker thread, an Android-hosted compiler, folded int32 cells and int32 in the `-io` forms are open;
+  no 32-bit x86 Windows target (XAX ADR-441).
 
 Details: [status and evidence](docs/05_STATUS.md)
 
