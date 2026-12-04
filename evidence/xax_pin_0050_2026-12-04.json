@@ -1,0 +1,28 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-04",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "9cddcd7b6f07fc1e505cbaf481320ad1dd1308c1",
+ "xax_note": "XAX main after the release 0050 merge (MrxSiN/XAX#311): the x86-64 multiply-by-1 peephole (#303, #308), the verifier memory-safety fixes OI-66 (#305) and OI-67 (#306), BBC's driver rebuilt (#307), the rotation (#309)",
+ "bbc_exe": {
+  "state": "EXECUTED on WSL 2 driving the Windows seed through interop (release 0050's second chain)",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "fbdbff421e8f326f163e9f5bc2bd58660f090b75c3d9140930dea182143f1e2c",
+  "request_sha256": "c21d56aacb0f79dbb587da2f4c8bbee6cdef080029eda4eee740ef02d417ad67",
+  "sha256": "d20259aa104d165d6c45bf7de34d1386a2badb8e46e90fef261eb1abc107f191",
+  "bytes": 39184896,
+  "seconds": 232,
+  "reproduced": "the same bytes as the first 0050 chain's bbc.exe"
+ },
+ "pin_fixtures": {
+  "state": "EXECUTED (WSL 2, pinrun.py)",
+  "result": "the same results as release 0049's: the 1,048,577-command capacity cases exit 1; ThreadsHideAds' six programs at O0 and O1 give records in the expected set; both chains of 0050 give identical results"
+ },
+ "fixtures_decode": {
+  "state": "EXECUTED on Windows 11 with this bbc.exe",
+  "result": "bbc info on the 12 tests/bfx and 2 tests/compile fixtures gives the same output and exit status as the 0049 bbc.exe (valid ones 0, the five error records 1); tests/*.bf check exit 0"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no phone run in this release"
+ }
+}
