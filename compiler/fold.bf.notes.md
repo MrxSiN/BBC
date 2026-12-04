@@ -9,7 +9,7 @@
 | Size | 8,469 bytes, 4,093 instructions |
 | Raw SHA-256 | `80aabb5643974cf90ce75a3040d403e1d58707a560a62e9aa746e6e6584f052d` |
 | Filtered SHA-256 | `25ca95335e32d6e028ee9f316826b295603d3de84907c98e5fd0212b9f2baab8` |
-| Output | A [BFX `02`](../docs/02_BFX_CONTRACT.md) body; XAX adds the header and `FF` |
+| Output | A [BFX](../docs/02_BFX_CONTRACT.md) body (the same bytes in id `02` and `03`, profile `00`); XAX adds the header and `FF` |
 | Fixtures | [tests/bfx/fold-cases.json](../tests/bfx/fold-cases.json) |
 
 **Input:** validated primitive instructions (only the eight commands), then a zero

@@ -26,7 +26,7 @@ The [public entry](21_UNIFIED_COMPILATION.md) runs the O0/O1 passes for you.
 The pieces below are private bootstrap and reference parts.
 
 - **Fold pass** (`fold.bf`) takes validated primitive instructions plus a zero byte
-  and emits a BFX `02` body. Never feed it unvalidated source. Validate every result.
+  and emits a BFX body (profile `00`; XAX adds the `03` header). Never feed it unvalidated source. Validate every result.
 - Each BF pass's core is bootstrapped through BBC's own O0 record and the XAX
   importer, then bound into `compile_bfx` by exact-root graph transactions
   ([XAX BFX 02](https://github.com/MrxSiN/XAX/blob/bbc/bfx-v2-fold/compiler/integration/bfx/BFX_V2.md)).
