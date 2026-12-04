@@ -121,7 +121,7 @@ Details: [status and evidence](docs/05_STATUS.md)
 ## 📚 Docs
 
 **Start here**
-- [Execution profile](docs/01_BRAINFUCK_PROFILE.md) · [int32 profile (design)](docs/26_INT32_PROFILE.md) · [BFX format](docs/02_BFX_CONTRACT.md) · [Compile interface](docs/21_UNIFIED_COMPILATION.md) · [Native compile](docs/25_NATIVE_COMPILE.md)
+- [Execution profile](docs/01_BRAINFUCK_PROFILE.md) · [int32 profile (design)](docs/26_INT32_PROFILE.md) · [Guard-free multiply (design)](docs/27_GUARD_FREE_MULTIPLY.md) · [BFX format](docs/02_BFX_CONTRACT.md) · [Compile interface](docs/21_UNIFIED_COMPILATION.md) · [Native compile](docs/25_NATIVE_COMPILE.md)
 
 **Inside**
 - [XAX integration](docs/03_XAX_INTEGRATION.md) · [Bootstrap](docs/04_BOOTSTRAP.md) · [Optimization proofs](docs/07_OPTIMIZATION_PROOFS.md) · [Scalability](docs/16_SCALABILITY.md) · [Streaming](docs/17_STREAMING_COMPILATION.md) · [Fold pass](docs/10_FOLD_OPTIMIZATION.md)
