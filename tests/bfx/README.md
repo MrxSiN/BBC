@@ -55,7 +55,7 @@ Oversized text produces nothing.
 
 ## 🔁 Pass fixtures
 
-[fold-cases.json](fold-cases.json) (19) holds exact binary input/output pairs for
+[fold-cases.json](fold-cases.json) (21) holds exact binary input/output pairs for
 [`fold.bf`](../../compiler/fold.bf): segments, turning points, both edges, folded and
 unfolded loops, and I/O. Each input is validated primitive instructions plus a zero byte;
 each output is a BFX body (the same instructions in ids `02` and `03`). Every pair was checked against an independent interpreter

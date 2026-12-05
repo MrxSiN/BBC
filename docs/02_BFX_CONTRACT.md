@@ -49,6 +49,7 @@ brackets, **3** too big. Framing is checked first, then size, then brackets.
 | `02 d k` | MUL: cell at `p+d` += cell at `p` × `k` (wraps) |
 | `03 d` | CHECK: `p+d` must lie on the tape |
 | `04 n` | MOVE: `p` += `n` |
+| `05 d k` | GMUL: if the cell at `p` is not 0, cell at `p+d` += cell at `p` × `k` (wraps); if it is 0, nothing |
 | `FF` | END, only as the record's last byte |
 
 `d` and `n` are signed bytes (−128…127), `k` an unsigned byte. Every other
@@ -56,15 +57,17 @@ opcode is invalid, and an operand may not run past the body.
 
 - **Bounds.** ADD, MUL, CHECK and MOVE fail with status 1 (`POINTER_BOUNDS`)
   when `p+d` (or `p+n`) is off the tape, before any effect of that instruction.
+  GMUL fails the same way only when the cell at `p` is not 0; on 0 it checks nothing.
   `<` and `>` keep their first-crossing rule; the pointer stays on the last valid cell.
 - **Why that is exact.** BBC only emits offset instructions inside a *segment*:
   a stretch with no loop or input/output. Every point where the original path could
   first leave the tape is a turning point or the segment's end, and each one gets an
   ADD, MUL, CHECK or MOVE at that offset. A failure inside a segment is reported
   before the segment's next input/output, so callers see the same status and output.
-- **MUL** reads the cell at `p`, which no instruction in its group changes.
-  BBC emits it only inside a guarded loop (`[ … 00 ]`), so the checks and products
-  happen exactly when the original loop would have run.
+- **MUL** and **GMUL** read the cell at `p`, which no instruction in their group changes.
+  BBC emits GMUL for a folded loop (`05 d k … 00`, a CHECK there is `05 d 00`): each check and
+  product happens exactly when the original loop would have run, with no branch on the counter
+  ([guard-free multiply](27_GUARD_FREE_MULTIPLY.md)). MUL stays valid; BBC no longer emits it.
 - A loop that starts on zero runs nothing. Opposite moves never silently cancel:
   their extremes stay checked.
 - A record carries no optimization level, size class, target or unsafe flags.

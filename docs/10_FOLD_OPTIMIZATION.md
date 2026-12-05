@@ -11,7 +11,7 @@ bounded clear pass (`optimize.bf`); both are retired and remain in git history.
 |---|---|
 | A segment of `+ - < >` (no loop or I/O inside) | One ADD per touched cell, a CHECK per unaccessed turning point, one MOVE |
 | `[-]`, `[+]` | CLEAR (`00`) |
-| `[->+++>++<<]` and every loop whose single-segment body returns to its counter and steps it by ±1 | `[` MUL per touched cell, CHECKs, `00` `]` |
+| `[->+++>++<<]` and every loop whose single-segment body returns to its counter and steps it by ±1 | GMUL (`05 d k`) per touched cell, `05 d 00` per check, `00` ([guard-free multiply](27_GUARD_FREE_MULTIPLY.md)) |
 | 256 identical `+` | Nothing: the net change is 0 |
 | `[--]`, `[++]`, `[>]`, nested loops, loops with I/O, loops whose counter cell moves | Left as loops |
 | Offsets beyond ±127 | The segment ends early at the window edge; a long move becomes several MOVEs |

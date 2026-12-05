@@ -79,7 +79,7 @@ Failure: 42 46 58 00 | 03 | profile | status
 | `+` `-` | Checked ±1 |
 | `00` | CLEAR, only as the fold of `[-]`: a negative cell fails with status 4, any other cell becomes 0 |
 | `01 d k` | ADD: bounds check `p+d` (status 1), then cell += `k`, checked (status 4) |
-| `02` | **Invalid** in profile `01` (decoder status 5). MUL stays byte-only for now |
+| `02`, `05` | **Invalid** in profile `01` (decoder status 5). MUL and GMUL stay byte-only for now |
 | `03 d`, `04 n` | Unchanged |
 
 ---

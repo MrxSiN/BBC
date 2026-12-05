@@ -75,7 +75,7 @@ rejected; its samples are kept.
 **Fix.** [`fold.bf`](../compiler/fold.bf) turns each segment of `+ - < >` into one
 ADD per touched cell, CHECKs for unaccessed turning points and one MOVE, and each loop
 whose single-segment body returns to its counter and steps it by ±1 into
-`[ MUL… CLEAR ]` ([contract](10_FOLD_OPTIMIZATION.md), [BFX `02`](02_BFX_CONTRACT.md)).
+`GMUL… CLEAR` ([contract](10_FOLD_OPTIMIZATION.md), [BFX `03`](02_BFX_CONTRACT.md), [guard-free multiply](27_GUARD_FREE_MULTIPLY.md)).
 
 **Why it's safe.**
 - *Arithmetic.* Changes to one cell inside a segment commute; their sum mod 256 is
@@ -86,8 +86,8 @@ whose single-segment body returns to its counter and steps it by ±1 into
   original does. With no I/O in the segment, failing at a check instead of at the first
   crossing gives the same status and output; the tape after a failure is not observable.
 - *Loops.* Counter `x ≠ 0`, step −1: the body runs `x` times, adding `x·Δ` to each other
-  cell; step +1: `256 − x` times, adding `−x·Δ`. Both leave the counter 0. The guard keeps
-  every check conditional on entering the loop. Steps of ±2 or more and anything with a
+  cell; step +1: `256 − x` times, adding `−x·Δ`. Both leave the counter 0. GMUL checks
+  and adds only when the counter is not 0, so every check stays conditional on entering the loop. Steps of ±2 or more and anything with a
   nested loop, I/O or a moving counter are left alone: they may not terminate or may not
   be affine.
 

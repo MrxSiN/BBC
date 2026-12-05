@@ -50,17 +50,17 @@
     {
       "name": "transfer",
       "input_hex": "5b2d3e2b3c5d00",
-      "output_hex": "5b020101005d"
+      "output_hex": "05010100"
     },
     {
       "name": "multiply",
       "input_hex": "5b2d3e2b2b2b3e2b2b3c3c5d00",
-      "output_hex": "5b020103020202005d"
+      "output_hex": "05010305020200"
     },
     {
       "name": "incrementing_counter",
       "input_hex": "5b2b3e2d3c5d00",
-      "output_hex": "5b020101005d"
+      "output_hex": "05010100"
     },
     {
       "name": "nested_not_folded",
@@ -96,6 +96,16 @@
       "name": "moved_counter_not_folded",
       "input_hex": "5b2d3e2b5d00",
       "output_hex": "5b0100ff01010104015d"
+    },
+    {
+      "name": "folded_check_left",
+      "input_hex": "5b2d3c3e3e2b3c5d00",
+      "output_hex": "05ff0005010100"
+    },
+    {
+      "name": "folded_check_right",
+      "input_hex": "5b2d3e3e3e3c3c2b3c5d00",
+      "output_hex": "05010105030000"
     }
   ]
 }

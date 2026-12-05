@@ -1,7 +1,7 @@
 # 🪗 fold.bf — offset and loop folding pass
 
 > O1 in one pass: folds every straight segment into offset instructions and every
-> simple counted loop into a guarded multiply form.
+> simple counted loop into a guard-free multiply form.
 
 | | |
 |---|---|
@@ -53,8 +53,10 @@ pass walks the visited slots left to right:
 segment early, so every offset fits a signed byte.
 
 A loop whose body is one segment, returns to offset 0 and changes the counter by
-exactly +1 or −1 becomes `[ MUL/CHECK … 00 ]`: each other cell gets `02 d k` with
-`k` = its change (counter −1) or minus its change (counter +1), then CLEAR. A body
+exactly +1 or −1 becomes `05 … 00`: each other cell gets `05 d k` (GMUL) with
+`k` = its change (counter −1) or minus its change (counter +1), each unaccessed turning
+point gets `05 d 00`, then CLEAR. GMUL does nothing and checks nothing when the counter is 0,
+so no brackets guard the form ([guard-free multiply](../docs/27_GUARD_FREE_MULTIPLY.md)). A body
 that only touches the counter becomes a bare `00`. Anything else (`[--]`, `[>]`,
 nested loops, I/O, a moving counter) stays a real loop.
 
