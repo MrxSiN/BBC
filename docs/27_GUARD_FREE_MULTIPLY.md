@@ -2,9 +2,11 @@
 
 > `[->+<]` should cost what Awib's `p[1] += p[0]; p[0] = 0;` costs: no branch.
 
-**State: PLANNED.** It needs one new BFX opcode in XAX's decoder and importer
-([XAX#296](https://github.com/MrxSiN/XAX/issues/296)) and one change in [`fold.bf`](../compiler/fold.bf).
-Nothing changes until both land in the same step.
+**State: MEASURED, NOT SWITCHED ON (2026-12-05).** XAX's decoder and importers take `05`
+([XAX#296](https://github.com/MrxSiN/XAX/issues/296), ADR-446). With the `fold.bf` change (branch `gmul-05`) in `bbc.exe`, every
+program gives the same output, but `-O1` is slower: mandelbrot 874 → 1,031 ms, factor 111 → 121 ms (Windows 11,
+best of 9). XAX's code for each GMUL costs more than the guard it removes, so `main` keeps the guarded form until
+that code is cheaper.
 
 ---
 
