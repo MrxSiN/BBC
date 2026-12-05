@@ -1,0 +1,28 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-06",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "b9108b768c86eeb1c266f1fbc3ed818e183e3a23",
+ "xax_note": "XAX main after the release 0052 merge (MrxSiN/XAX#327): OI-69 call-interface typing (#319, #320, #323), x86-64 peepholes for x - x, x ^ x and store-to-load forwarding (#321, #322), Windows helper images (#312), BFX opcode 05 in BBC's decoder and importers (#328), the Pixel 8 Pro Android evidence rerun (#329)",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "bc5c35ea67a45758d7a7d019a85a50f98b01752cfb840930bcd4087488308e28",
+  "request_sha256": "44052e7b93731f1d0db0c12840051967114897dc0d97e5d5adb8ceeef7a6a92a",
+  "sha256": "1c567f0df6028d2ef4bfa6fbfceb9881e6c230163eeb14f845d542b7db2f1070",
+  "bytes": 39244800,
+  "seconds": 277,
+  "note": "New bytes: the request carries BFX opcode 05 in the decoder and importers (MrxSiN/XAX#328), merged after the 0052 rotation's bbc.exe (752a7bc0) was built"
+ },
+ "pin_fixtures": {
+  "state": "EXECUTED (WSL 2 driving bbc.exe through interop, pinrun.py)",
+  "result": "identical to release 0051's results: the 1,048,577-command and capacity cases exit 1; ThreadsHideAds' six programs at O0 and O1 give records in the expected set"
+ },
+ "fixtures_decode": {
+  "state": "EXECUTED on Windows 11 with this bbc.exe",
+  "result": "bbc info on the 12 tests/bfx and 2 tests/compile fixtures gives the same output and exit status as the 0051 bbc.exe (9 exit 0, the five error records 1); tests/*.bf check exit 0"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on the phone for this pin (the Pixel 8 Pro ran XAX's Android evidence benches, not bbc output)"
+ }
+}
