@@ -1,0 +1,25 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-10",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "eb253c1a119b2fe1c4e978f3f535e2ba371afce1",
+ "xax_note": "XAX main after the release 0054 merge (MrxSiN/XAX#367): verifier hardening (ADR-450), the x86-64 backend folds unsigned and equality compares of constants (ADR-451), security and trust documents",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "xaxc-windows-x86_64.exe verify compiler/integration/bfx/bbc.xax; resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; all exit 0",
+  "compiler_sha256": "60033563dd975957c9dc32576a2900729b2c51eccd0427ac876b7593ac64b46b",
+  "request_sha256": "5eb3f7e7cbc54d34ef2ddf1e83bd4d86eaf4beb3ec0f539094516388b3e2b01d",
+  "sha256": "e78c59d8a57dbb307647cd7204a802a53fd6cdd3002d3507335aa1b62aba8c5b",
+  "bytes": 34201088
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0053 pin's bbc.exe (7846a12b): tests/*.bf compiled at -O1 for windows-x86_64 give 4 of 4 byte-identical executables with identical output; 108 of 108 bind outputs identical (six targets, 9 programs, -O0 and -O1); 68 of 68 runs identical in exit status and output (check, emit-bfx -O0 and -O1, info) over the 0053 pin's 32 inputs. Three capacity-shaped cases first compared different while a stray bbc.exe ran beside the script on the shared output file; each was rerun in isolation, twice for one of them, and matched"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
