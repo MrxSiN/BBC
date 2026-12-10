@@ -1,0 +1,26 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-10",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "af311b038f06393e03b1e40bcae10686e01df520",
+ "xax_note": "XAX main after the release 0053 merge (MrxSiN/XAX#360): verifier hardening for call.direct pointer operands (ADR-447), an empty foreign-function name is rejected (ADR-448), BBC's JNI-IO target",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "xaxc-windows-x86_64.exe resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "55ac31e5da084eb4a650f4ba41e7969297560e50dbdca48245eee15981e81e66",
+  "request_sha256": "76aee406c031a461ce7570078b6e7491df999313c8498bab0af1a8953cf05987",
+  "sha256": "7846a12b0034f8177aadac6fcee9b45796910f0c4f5f49e1effce25562a9b4af",
+  "bytes": 39404032,
+  "seconds": 230
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0052 rotation's bbc.exe (752a7bc0, built before MrxSiN/XAX#328): 68 of 68 runs identical in exit status and output (check, emit-bfx -O0 and -O1, info) over 32 inputs: tests/*.bf, ThreadsHideAds' tha-*.bf, the tests/bfx and tests/compile fixtures and four capacity-shaped programs; against the 0052 pin's bbc.exe (1c567f0d): 19 of 19 identical (check, emit-bfx -O0 and -O1 on the capacity-shaped programs and tests/*.bf)"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available; the capacity-shaped programs above exit 0 on both builds, so they do not reproduce the 0052 record's 1,048,577-command cases"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
