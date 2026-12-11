@@ -1,0 +1,25 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-12",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "4e702fa5327acfb228d9165aa331a7f25e96bf0a",
+ "xax_note": "XAX main after the release 0055 merge (MrxSiN/XAX#396): the x86-64 backend lowers the clamp idiom without its redundant bounds check (seeds 21.9 MB, from 29.4 MB), size, stack and import-site reports, per-release resources and fuzzing records. BBC's driver was rebuilt from the eleven 0055 driver transactions; the production entry's size report is not in BBC's entry (MrxSiN/XAX#395)",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0 (235 s). bbc.xax and the request passed xaxc verify after each rebuild step (WSL 2)",
+  "compiler_sha256": "1c4641974f24f5925d68a7f79194e3f662740844b2058ecc5163e8dc934b77b9",
+  "request_sha256": "2a88161a73fd1210088f82566f0f3e289cb6b26081748299611a5cf8a875b6de",
+  "sha256": "2446c3585ae94209c287f5cf5798c8b3b8c6faf0133b9883fc94dde324cef465",
+  "bytes": 26463744
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0054 pin's bbc.exe (e78c59d8): tests/*.bf compiled at -O1 for windows-x86_64 give 4 of 4 byte-identical executables with identical output and exit status; 96 of 96 bind outputs identical (six targets, the 8 programs outside compiler/, -O0 and -O1); 40 of 40 runs identical in exit status and output (check, emit-bfx -O0 and -O1, and info on each emitted record, over the same 8 programs)"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
