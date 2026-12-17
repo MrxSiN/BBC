@@ -1,0 +1,25 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-18",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "1546a84bf85d75eebd0d3deaca470004c95094fa",
+ "xax_note": "XAX main after the release 0056 merge (MrxSiN/XAX#451): H1 host families, the edit engine's member line, the compiler's own host calls on H1 members, verifier hardening. BBC's driver was rebuilt from 0056's first sixteen driver transactions; it cannot follow the later ones until XAX's decoded-graph stream grows (MrxSiN/XAX#449), and none of them changes what BBC's compile steps use",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0 (197 s)",
+  "compiler_sha256": "5e8db73c31f418ce740df056eea376cbc4d8914513cfe3b601203260a00045a3",
+  "request_sha256": "e1254c5e27931a0f7273878e36aa0e1adc47a6567bb14dc4a64217421ae4c5f9",
+  "sha256": "08ef42181c14d85a9a6704e49c69abdcce9d49668fd0d42b3f8918d4849a04e8",
+  "bytes": 28617728
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "byte-identical to the bbc.exe XAX's first 0056 rotation built from the same request, which against the 0055 pin's bbc.exe (2446c358) gave 96 of 96 identical bind outputs (six targets, the 8 programs outside compiler/, -O0 and -O1) and 4 of 4 byte-identical tests/*.bf executables at -O1 for windows-x86_64"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
