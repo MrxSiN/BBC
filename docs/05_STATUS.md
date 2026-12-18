@@ -2,7 +2,7 @@
 
 > What works today, what doesn't yet, and where the proof lives.
 
-Updated **2026-12-03**.
+Updated **2026-12-18**.
 
 ---
 
@@ -42,13 +42,14 @@ Updated **2026-12-03**.
   build through XAX's SDK, not natively.
 - 📦 **Windows DLLs:** a host links the `windows-x86_64-io` DLL (`bfc_io_v1`, one callback per `,` and `.`, a
   liveness budget; [XAX CALLBACKS.md](https://github.com/MrxSiN/XAX/blob/95ea906a3181bf8552759bcf964b7c3dbe1ad6fd/compiler/integration/bfx/CALLBACKS.md)).
-  No plain-form DLL, no COFF object, and no 32-bit x86 Windows target (XAX ADR-441,
-  [XAX#269](https://github.com/MrxSiN/XAX/issues/269)).
+  That DLL is XAX's answer to [XAX#268](https://github.com/MrxSiN/XAX/issues/268); there is no plain-form DLL and
+  no COFF object. No 32-bit x86 Windows target: XAX declined it until a new backend is planned (ADR-441,
+  [XAX#269](https://github.com/MrxSiN/XAX/issues/269), closed).
 - 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are PARTLY IMPLEMENTED since XAX
-  release 0049: `--cells int32` runs on `windows-x86_64` and `android-arm64`, unfolded only. Open: `fold.bf`'s int32
-  rules (blocked until XAX lowers int32 CLEAR and ADD, [XAX#266](https://github.com/MrxSiN/XAX/issues/266)) and int32
-  in the `-io` callback forms, which decline it because statuses 4 and 5 already mean something there
-  ([int32 profile](26_INT32_PROFILE.md)).
+  release 0049 ([XAX#266](https://github.com/MrxSiN/XAX/issues/266), closed): `--cells int32` runs on `windows-x86_64`
+  and `android-arm64`, unfolded only. BLOCKED upstream on [XAX#455](https://github.com/MrxSiN/XAX/issues/455):
+  `fold.bf`'s int32 rules wait for XAX to lower int32 CLEAR and ADD, and the `-io` callback forms decline int32
+  because statuses 4 and 5 already mean something there ([int32 profile](26_INT32_PROFILE.md)).
 - 🐧 **Linux** is optional and not a target. Cross-compiling doesn't count.
 - 🧩 **XAX OI-49** (large ARM64 composite returns) is open; the importer avoids it.
 - 🏁 **Milestones:** M4 incomplete, M8 not achieved. No performance lead is claimed.
@@ -117,7 +118,7 @@ were archived outside the repo on 2026-10-28 and remain in git history.
 |---|---|
 | [canonical_bfx.json](../evidence/canonical_bfx.json) | Current BFX: decoder, importer, frontend, Mandelbrot |
 | [stream_runs.json](../evidence/stream_runs.json) | Retired streaming run packer (BFX `01`) |
-| [xax_pin_0037_2026-11-19.json](../evidence/xax_pin_0037_2026-11-19.json) | **Current pin.** XAX `0f6ff99` (release 0037), `bbc.exe` `4b73ad61…` rebuilt byte for byte. Capacity fixtures and the six ThreadsHideAds programs at O0/O1 on Windows; `check.py` 372 of 372 compiles, 488 runs, 0 mismatches (WSL interop and qemu) |
+| [xax_pin_0037_2026-11-19.json](../evidence/xax_pin_0037_2026-11-19.json) | Pin of release 0037, superseded; the current pin is [`XAX_PIN.json`](../XAX_PIN.json) (release 0057, [evidence](../evidence/xax_pin_0057_2026-12-18.json)). XAX `0f6ff99` (release 0037), `bbc.exe` `4b73ad61…` rebuilt byte for byte. Capacity fixtures and the six ThreadsHideAds programs at O0/O1 on Windows; `check.py` 372 of 372 compiles, 488 runs, 0 mismatches (WSL interop and qemu) |
 | [instruction_cap_2026-11-19.json](../evidence/instruction_cap_2026-11-19.json) | Windows-native, `bbc.exe` from XAX release 0037. The capacity fixtures at the new edge: 1,048,577 commands exit 2 even after an earlier bracket error; 1,048,576 commands with an unmatched bracket exit 1; at `check`, O0 and O1 |
 | [instruction_cap_2026-11-15.json](../evidence/instruction_cap_2026-11-15.json) | Windows-native. The six ThreadsHideAds programs (69,343–296,307 commands) exit 2; the edge is exactly 65,536; blocked on [XAX#55](https://github.com/MrxSiN/XAX/issues/55) |
 

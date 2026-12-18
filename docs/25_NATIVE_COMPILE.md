@@ -69,6 +69,8 @@ current production `xax_compiler_driver_general.xax` plus only the Windows hosti
 
 ## 🔢 Pinned to XAX release 0049 (2026-12-03)
 
+Superseded: the current pin is [`XAX_PIN.json`](../XAX_PIN.json) (release 0057, [evidence](../evidence/xax_pin_0057_2026-12-18.json)).
+
 - **Build (EXECUTED, Windows 11):** the pinned compiler (`d3f14cb3…`) resolved and built `bbc_request.xax` at
   `95ea906` in 3 min 46 s; `bbc.exe` is 39,206,400 bytes, SHA-256 `9f1a4508…`, equal to [`XAX_PIN.json`](../XAX_PIN.json).
   It starts on Windows 11 and its usage text names all five targets.
