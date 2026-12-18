@@ -1,0 +1,25 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-18",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "3762d8b4b382b447a671582c266317bb689785ba",
+ "xax_note": "XAX main after the release 0057 merge (MrxSiN/XAX#454): the driver's decoded-graph views are 2 GiB (MrxSiN/XAX#449), so BBC's driver follows release 0056's remaining edit-member transactions and all of release 0057. The 0056 WP6 part 2 transactions replace functions BBC does not hold and change nothing BBC's compile steps use",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "ead142ec1e4eca0a6f2283de3860646b6d3fbd86c966ac37419e4ea01c0b1019",
+  "request_sha256": "298d70d3bdc6b2450eb59c8023de5a2a08efdd92a422df2324e4f8b08705c7fa",
+  "sha256": "3cbdc3138b54d33b50c6d9e0be8fe54ce870bd7934cb1a72c0ee2b7cecbdfa14",
+  "bytes": 28712448
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0056 pin's bbc.exe (08ef4218): 96 of 96 identical bind outputs (six targets, the 8 programs outside compiler/, -O0 and -O1) and 4 of 4 byte-identical tests/*.bf executables at -O1 for windows-x86_64, with the same output. The 0057 seed also rebuilds the 0056 request to 08ef4218 byte for byte"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
