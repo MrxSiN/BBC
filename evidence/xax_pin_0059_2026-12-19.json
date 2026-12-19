@@ -1,0 +1,25 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-19",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "17b1c6dd77caecb0138b49a6285c3f840168c2b0",
+ "xax_note": "XAX main after the release 0059 merge (MrxSiN/XAX#470): PE subsystem (MrxSiN/XAX#444), Android service superclass and listener permission (MrxSiN/XAX#443), window procedures (MrxSiN/XAX#446) and UTF-16 text (MrxSiN/XAX#447). BBC's driver and request follow the six 0059 driver ledger transactions, applied unchanged",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "6c569cfc3aa8cfa9f31e59c4d0a91325ac6ee3d3552d22b188552792f4221742",
+  "request_sha256": "4e1f4f2ba00308af8ddcf8c5168c258054a7641fc6d7a51636da0f55679965f4",
+  "sha256": "5865ff54903eef64a059e75fc847c62a06e22178821e863cc4c0f79dd22f6b68",
+  "bytes": 28780032
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0058 pin's bbc.exe (5bae4de7): 132 of 132 identical bind outputs (six targets, BBC's 11 .bf files, -O0 and -O1) and 4 of 4 byte-identical tests/*.bf executables at -O1 for windows-x86_64"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
