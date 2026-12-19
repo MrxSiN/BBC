@@ -7,7 +7,8 @@
 for everything, and `bbc compile|bind|emit-bfx … --cells int32` runs checked int32 cells on
 `windows-x86_64` and `android-arm64` (statuses 4 and 5, every step checked). Not yet: the
 folded CLEAR and ADD below (an int32 record is always the unfolded `-O0` body), the
-callback targets (they decline the flag), and `fold.bf`'s profile rules. XAX's side:
+callback targets (they decline the flag), and `fold.bf`'s profile rules, all BLOCKED upstream on
+[XAX#455](https://github.com/MrxSiN/XAX/issues/455) (XAX lowers neither int32 CLEAR nor ADD yet). XAX's side:
 [INT32.md](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/INT32.md).
 
 ---
