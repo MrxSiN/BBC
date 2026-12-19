@@ -1,0 +1,25 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-18",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "a1885b0651164d11f9e357b3644c0a2563affa5e",
+ "xax_note": "XAX main after the release 0058 merge (MrxSiN/XAX#463): a Win64 frame-path call may take the result after a leading borrowed view (MrxSiN/XAX#445, ADR-485), so BBC's driver and request follow ledger 0058-frame-leading-borrow",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "aef2871160b207efcc630a41949b3bc0e963cb15463180cf6f9f6e8c60731601",
+  "request_sha256": "5084cd735a0ac9c56069012fb5676ea6bbb2fc68df81884f1179c3522d2e0499",
+  "sha256": "5bae4de794fc8a7960931885ca25417d9bd59aaa3567d0867e9e8a831639914e",
+  "bytes": 28715008
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0057 pin's bbc.exe (3cbdc313): 132 of 132 identical bind outputs (six targets, BBC's 11 .bf files, -O0 and -O1) and 4 of 4 byte-identical tests/*.bf executables at -O1 for windows-x86_64. The 0057 seed also rebuilds the 0057 request to 3cbdc313 byte for byte"
+ },
+ "pin_fixtures": {
+  "state": "NOT RUN: the 0052 runner (pinrun.py) was not available"
+ },
+ "xax_native_check": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin"
+ }
+}
