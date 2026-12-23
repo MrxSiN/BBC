@@ -47,9 +47,9 @@ Updated **2026-12-18**.
   [XAX#269](https://github.com/MrxSiN/XAX/issues/269), closed).
 - 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are PARTLY IMPLEMENTED since XAX
   release 0049 ([XAX#266](https://github.com/MrxSiN/XAX/issues/266), closed): `--cells int32` runs on `windows-x86_64`
-  and `android-arm64`, unfolded only. BLOCKED upstream on [XAX#455](https://github.com/MrxSiN/XAX/issues/455):
-  `fold.bf`'s int32 rules wait for XAX to lower int32 CLEAR and ADD, and the `-io` callback forms decline int32
-  because statuses 4 and 5 already mean something there ([int32 profile](26_INT32_PROFILE.md)).
+  and `android-arm64`, unfolded only. `fold.bf` now has the int32 rules; folded int32 programs and int32 in the
+  `-io` callback forms arrive with XAX release 0060 ([XAX#455](https://github.com/MrxSiN/XAX/issues/455),
+  [int32 profile](26_INT32_PROFILE.md)).
 - 🐧 **Linux** is optional and not a target. Cross-compiling doesn't count.
 - 🧩 **XAX OI-49** (large ARM64 composite returns) is open; the importer avoids it.
 - 🏁 **Milestones:** M4 incomplete, M8 not achieved. No performance lead is claimed.

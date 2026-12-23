@@ -20,6 +20,8 @@ bounded clear pass (`optimize.bf`); both are retired and remain in git history.
 - The pass trusts validated input; XAX's decoder still checks its output before import.
 - If folding fails for any reason or its body does not fit the record view, `compile_bfx`
   returns the O0 record instead. O1 never rejects a program O0 accepts.
+- Checked int32 cells use the same pass with stricter segments and no multiply loops
+  ([int32 profile](26_INT32_PROFILE.md#-folding-under-int32)). The first input byte selects the cell type.
 - Tape layout and fixtures: [fold.bf notes](../compiler/fold.bf.notes.md).
 - Proof: [optimization proofs](07_OPTIMIZATION_PROOFS.md#-p1-offset-and-loop-folding).
 
