@@ -112,7 +112,7 @@ More: [XAX integration](docs/03_XAX_INTEGRATION.md) · [native compile](docs/25_
 - 🏗️ hanoi (54 KB of source) builds at O0 for Windows x86-64 since XAX ledger 0045 (318 s, XAX OI-54); Android
   ARM64 O0 is still open there.
 - 🚧 Android worker thread and an Android-hosted compiler are open; folded int32 cells and int32 in the `-io` forms
-  are blocked on [XAX#455](https://github.com/MrxSiN/XAX/issues/455); no 32-bit x86 Windows target (XAX ADR-441).
+  wait for XAX release 0060 ([XAX#455](https://github.com/MrxSiN/XAX/issues/455)); no 32-bit x86 Windows target (XAX ADR-441).
 
 Details: [status and evidence](docs/05_STATUS.md)
 

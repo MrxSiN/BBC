@@ -5,10 +5,11 @@
 
 **State: PARTLY IMPLEMENTED (XAX release 0049, 2026-12-02).** BFX `03` is the format
 for everything, and `bbc compile|bind|emit-bfx … --cells int32` runs checked int32 cells on
-`windows-x86_64` and `android-arm64` (statuses 4 and 5, every step checked). Not yet: the
-folded CLEAR and ADD below (an int32 record is always the unfolded `-O0` body), the
-callback targets (they decline the flag), and `fold.bf`'s profile rules, all BLOCKED upstream on
-[XAX#455](https://github.com/MrxSiN/XAX/issues/455) (XAX lowers neither int32 CLEAR nor ADD yet). XAX's side:
+`windows-x86_64` and `android-arm64` (statuses 4 and 5, every step checked). `fold.bf` has the
+int32 rules below since 2026-12-23, and XAX's side of folding and of the callback targets is in
+[XAX#479](https://github.com/MrxSiN/XAX/pull/479) for release 0060. The pinned `bbc.exe` (0059)
+has neither yet: there an int32 record is the unfolded `-O0` body and the callback targets decline
+the flag, until [`XAX_PIN.json`](../XAX_PIN.json) moves. XAX's side:
 [INT32.md](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/INT32.md).
 
 ---
@@ -40,6 +41,9 @@ return either:
 |---|---|
 | 4 | A cell would leave int32 |
 | 5 | `.` on a cell outside 0 … 255 |
+
+In the callback form, 4 and 5 already mean something else, so the two are **7** and **8** there
+([CALLBACKS.md](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/CALLBACKS.md)).
 
 The reset rule is unchanged: the decision clears the first 65,536 tape *bytes*
 (16,384 cells), and the host supplies a fresh, zeroed tape.
@@ -96,6 +100,8 @@ for profile `01`, two extra rules that end a segment:
 1. **Turning point.** An int32 segment moves in one direction only. Each cell is then
    visited in one unbroken stretch, and the ADDs come out in path order. Every bounds
    check and every overflow check happens in the same order as in the original program.
+   `fold.bf` writes a segment from left to right, so one that moves left also ends at the
+   first cell it changes.
 2. **Sign change or `|k|` = 127.** Within a segment, a cell's changes all have one sign
    and fit a signed byte. Partial sums of a monotonic run peak at the total, so one
    checked ADD fails exactly when some original step would fail.
