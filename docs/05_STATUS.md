@@ -45,11 +45,10 @@ Updated **2026-12-18**.
   That DLL is XAX's answer to [XAX#268](https://github.com/MrxSiN/XAX/issues/268); there is no plain-form DLL and
   no COFF object. No 32-bit x86 Windows target: XAX declined it until a new backend is planned (ADR-441,
   [XAX#269](https://github.com/MrxSiN/XAX/issues/269), closed).
-- 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are PARTLY IMPLEMENTED since XAX
-  release 0049 ([XAX#266](https://github.com/MrxSiN/XAX/issues/266), closed): `--cells int32` runs on `windows-x86_64`
-  and `android-arm64`, unfolded only. `fold.bf` now has the int32 rules; folded int32 programs and int32 in the
-  `-io` callback forms arrive with XAX release 0060 ([XAX#455](https://github.com/MrxSiN/XAX/issues/455),
-  [int32 profile](26_INT32_PROFILE.md)).
+- 🔢 **Checked 32-bit cells** ([BBC#15](https://github.com/MrxSiN/BBC/issues/15)) are IMPLEMENTED: `--cells int32` runs on
+  `windows-x86_64` and `android-arm64` since XAX release 0049 ([XAX#266](https://github.com/MrxSiN/XAX/issues/266)),
+  and folded and in the `-io` and JNI forms since release 0060 ([XAX#455](https://github.com/MrxSiN/XAX/issues/455),
+  [int32 profile](26_INT32_PROFILE.md)). NOT RUN: int32 callback programs on a phone.
 - 🐧 **Linux** is optional and not a target. Cross-compiling doesn't count.
 - 🧩 **XAX OI-49** (large ARM64 composite returns) is open; the importer avoids it.
 - 🏁 **Milestones:** M4 incomplete, M8 not achieved. No performance lead is claimed.
