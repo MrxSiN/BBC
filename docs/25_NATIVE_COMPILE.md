@@ -22,12 +22,12 @@ build\bbc.exe compile windows-x86_64 program.exe < program.bf
 
 - O1 is the default. Source is raw binary stdin.
 - `--cells int32`, anywhere after the program name, builds checked signed 32-bit cells
-  ([int32 profile](26_INT32_PROFILE.md)); `-O1` then gives the same program as `-O0`.
+  ([int32 profile](26_INT32_PROFILE.md)); `-O1` folds clear and add loops.
 
 | Target | Output |
 |---|---|
 | `windows-x86_64`, `android-arm64` | An executable; the whole input up front, output at the end |
-| `windows-x86_64-io`, `android-arm64-io` | A decision that calls its host for every `,` and `.` (on Windows a DLL exporting `bfc_io_v1`); no `--cells int32` yet |
+| `windows-x86_64-io`, `android-arm64-io` | A decision that calls its host for every `,` and `.` (on Windows a DLL exporting `bfc_io_v1`); `--cells int32` reports statuses 7 and 8 |
 | `android-arm64-jni:<symbol>` | A shared object whose export is the Java method `<symbol>` |
 
 Host ABIs: XAX [CALLBACKS.md](https://github.com/MrxSiN/XAX/blob/95ea906a3181bf8552759bcf964b7c3dbe1ad6fd/compiler/integration/bfx/CALLBACKS.md)
@@ -63,7 +63,7 @@ Everything runs inside one `bbc.exe` process:
 step verifies its own inputs; the edit record is never trusted. That driver is always XAX's
 current production `xax_compiler_driver_general.xax` plus only the Windows hosting layer
 (process entry, file I/O, lazily committed views). When the production driver changes,
-`bbc.exe` is rebuilt from it and BBC's checks rerun ([rules](../AGENTS.md#-contracts)).
+`bbc.exe` is rebuilt from it and BBC's checks rerun ([rules](../AGENTS.md#project-bbc)).
 
 ---
 

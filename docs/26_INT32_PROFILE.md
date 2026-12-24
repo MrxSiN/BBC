@@ -1,15 +1,14 @@
-# 🔢 Checked 32-bit cell profile (design)
+# 🔢 Checked 32-bit cell profile
 
 > A second cell profile next to the byte profile: signed 32-bit cells that fault
 > instead of wrapping. Asked in [BBC#15](https://github.com/MrxSiN/BBC/issues/15).
 
-**State: PARTLY IMPLEMENTED (XAX release 0049, 2026-12-02).** BFX `03` is the format
+**State: IMPLEMENTED (XAX release 0060, 2026-12-25).** BFX `03` is the format
 for everything, and `bbc compile|bind|emit-bfx … --cells int32` runs checked int32 cells on
-`windows-x86_64` and `android-arm64` (statuses 4 and 5, every step checked). `fold.bf` has the
-int32 rules below since 2026-12-23, and XAX's side of folding and of the callback targets is in
-[XAX#479](https://github.com/MrxSiN/XAX/pull/479) for release 0060. The pinned `bbc.exe` (0059)
-has neither yet: there an int32 record is the unfolded `-O0` body and the callback targets decline
-the flag, until [`XAX_PIN.json`](../XAX_PIN.json) moves. XAX's side:
+every target of [`XAX_PIN.json`](../XAX_PIN.json)'s `bbc.exe`: `windows-x86_64` and `android-arm64`
+(statuses 4 and 5) and the `-io` and JNI callback forms (7 and 8). `-O1` folds clear and add loops
+with the rules below. The callback forms were checked on Windows; the Android `-io` and JNI forms
+are built, but their int32 programs have not been run on a phone. XAX's side:
 [INT32.md](https://github.com/MrxSiN/XAX/blob/main/compiler/integration/bfx/INT32.md).
 
 ---
@@ -127,7 +126,7 @@ loops in profile `01`.
 | This profile, BFX `03`, fixtures | BBC | Docs, `tests/bfx` fixtures re-emitted with id `03`, profile `00` |
 | `fold.bf` profile byte and the int32 segment rules | BBC | Brainfuck, plus notes and fixtures |
 | `compiler.bf` (bounded seed) | BBC | Emits `03 00`. The seed stays byte-only |
-| Decoder, importer, int32 lowering, statuses 4 and 5 | XAX | `bfx.xax`, `import_bfx.xax`, native code for both targets |
+| Decoder, importer, int32 lowering, statuses 4 and 5 (7 and 8 in the callback forms) | XAX | `bfx.xax`, `import_bfx.xax`, native code for both targets |
 | Profile choice on `compile_bfx` and `bbc.exe` (for example `--cells int32`) | XAX driver | Through the production driver, rebuilt into `bbc.exe` |
 
 The migration is one step in both repositories. XAX lands decoder `03` together

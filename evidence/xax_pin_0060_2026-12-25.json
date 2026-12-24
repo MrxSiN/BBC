@@ -1,0 +1,30 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-25",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "8960ccc8f9a7adab113817bbdb0a40e1407d5611",
+ "xax_note": "XAX main after the release 0060 merge (MrxSiN/XAX#518); its Windows seed is that of the release's second rotation, 0060-2. BBC's driver and request follow the 43 driver ledger transactions of 0060 and hold the int32 fold and callback forms (MrxSiN/XAX#455)",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "e782bfcdf5ea6b1f7f0f63e993a25a103c1af69b77deae18c7f2c15cd8bd711a",
+  "request_sha256": "50ad2165ddadf95844783cb049c8c8d8cd01c22f2be7db34160be9a1144beb08",
+  "sha256": "2f97897dcc38550767c1658b8b31e9cc2caa99d2c55b388539785812b07ad6ba",
+  "bytes": 28807168
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0059 pin's bbc.exe (5865ff54): 132 of 132 identical bind outputs (byte profile) and 4 of 4 byte-identical tests/*.bf executables at -O1 for windows-x86_64"
+ },
+ "int32": {
+  "state": "EXECUTED on Windows 11",
+  "result": "41 programs with --cells int32: bind outputs equal at -O0; at -O1 38 differ because they are now folded. windows-x86_64 executables give the output and exit status of 0059's -O0 programs (171 runs); the windows-x86_64-io DLL, which 0059 declined, matches them too with statuses 4 and 5 reported as 7 and 8 (114 runs)"
+ },
+ "native_check_tool": {
+  "state": "EXECUTED on Windows 11 for windows-x86_64",
+  "result": "tools/xax_bbc_check.xax: 186 of 186 compiles (93 programs at -O0 and -O1) run with the expected output and exit status; 5 of 5 error paths"
+ },
+ "android": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin; the android-arm64, -io and JNI forms were built only"
+ }
+}

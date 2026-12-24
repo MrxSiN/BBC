@@ -105,14 +105,13 @@ More: [XAX integration](docs/03_XAX_INTEGRATION.md) · [native compile](docs/25_
   XAX's current production driver and is built by XAX's own compiler (2026-11-07).
 - ✅ 372 of 372 builds and 488 runs match an independent interpreter under Wine and
   `qemu-aarch64` (2026-11-08); the release 0049 `bbc.exe` starts on Windows 11 and its outputs run there (2026-12-03).
-- 🔌 Host-callback forms (`-io`, a Windows DLL), a JNI form and checked int32 cells (`--cells int32`, unfolded) since
-  XAX releases 0047–0049.
+- 🔌 Host-callback forms (`-io`, a Windows DLL), a JNI form and checked int32 cells (`--cells int32`) since
+  XAX releases 0047–0049; folded int32 cells, and int32 in the callback forms, since release 0060.
 - 🐢 Heavy compute still trails Awib (mandelbrot about 1.1 s under Wine vs 0.35 s native) but beats brainfry's Windows
   output on mandelbrot; scan loops already compile to tight loops, so no scan instruction is planned.
 - 🏗️ hanoi (54 KB of source) builds at O0 for Windows x86-64 since XAX ledger 0045 (318 s, XAX OI-54); Android
   ARM64 O0 is still open there.
-- 🚧 Android worker thread and an Android-hosted compiler are open; folded int32 cells and int32 in the `-io` forms
-  wait for XAX release 0060 ([XAX#455](https://github.com/MrxSiN/XAX/issues/455)); no 32-bit x86 Windows target (XAX ADR-441).
+- 🚧 Android worker thread and an Android-hosted compiler are open; no 32-bit x86 Windows target (XAX ADR-441).
 
 Details: [status and evidence](docs/05_STATUS.md)
 
