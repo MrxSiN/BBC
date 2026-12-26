@@ -2,7 +2,7 @@
 
 > What works today, what doesn't yet, and where the proof lives.
 
-Updated **2026-12-18**.
+Updated **2026-12-25**.
 
 ---
 

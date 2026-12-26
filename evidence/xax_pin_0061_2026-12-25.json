@@ -1,0 +1,26 @@
+{
+ "format": "bbc-xax-pin-evidence-v1",
+ "date": "2026-12-25",
+ "pin": "XAX_PIN.json",
+ "xax_commit": "8c1773c3a58044fc9983ddf8b97d9d372159f319",
+ "xax_note": "XAX main after the release 0061 merge (MrxSiN/XAX#527). BBC's driver and request follow the release's driver transactions; its forms and front end are unchanged. The bbc.exe checked below was built before the merge from the same request and seed, and the build from the merged commit equals it byte for byte",
+ "bbc_exe": {
+  "state": "EXECUTED on Windows 11 with the released Windows seed",
+  "steps": "resolve compiler/integration/bfx/bbc_request.xax <snapshot>; build <snapshot> bbc.exe <provenance>; both exit 0",
+  "compiler_sha256": "8490916f28f526d188f2522910b7e530b615cb48d11d51384fe5c3534f70baed",
+  "request_sha256": "a3ff21b398c659a360d885f6766817c9dae677a7a1294219e9fdf77c13a16168",
+  "sha256": "212e53be22417e77797a4addd0f23bc8b203d02f4ec4d84d8d428721d87f5fff",
+  "bytes": 29309440
+ },
+ "differential": {
+  "state": "EXECUTED on Windows 11",
+  "result": "against the 0060 pin's bbc.exe (2f97897d): 132 of 132 identical bind outputs (byte and int32 profiles); 16 of 16 Android compiles are byte-identical; 8 Windows compiles differ only in filler, from the release's placement of short loops (XAX ADR-527)"
+ },
+ "native_check_tool": {
+  "state": "EXECUTED on Windows 11 for windows-x86_64",
+  "result": "tools/xax_bbc_check.xax: 186 of 186 compiles (93 programs at -O0 and -O1) run with the expected output and exit status; 5 of 5 error paths"
+ },
+ "android": {
+  "state": "NOT RUN: no BBC program ran on a phone for this pin; the 16 compared Android programs have the bytes of the 0060 pin's"
+ }
+}
